@@ -1,0 +1,108 @@
+# API and state contract for the Deloa frontend
+
+Written 2026-12-04. The Deloa frontend in `public/` now implements it (mascot art is the supplied PNG set in `public/mascot/`, crossfaded by `data-state`; `deloa.js` is not used). The session cookie is named `fo_session`. Quotation numbers use the prefix `DL-`. Any change to this file's contents needs agreement from the backend owner first.
+
+## Backend changes made for the redesign
+
+| Change | Why | Effect on existing clients |
+|---|---|---|
+| `GET /<path>` now serves any file under `public/` whose extension is `.html .js .css .png .webp .jpg .svg .ico .woff2 .webmanifest` | The server previously served only `/`, `/app.js`, `/i18n.js`, `/style.css`; `deloa.js`, mascot PNGs, tokens and a landing page would have returned 404 | None. The four old URLs are unchanged |
+
+No API route, payload, status code or state name changed.
+
+## Rules the frontend must follow
+
+1. **CSP is strict and stays strict**: `default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:`.
+   - No inline `<script>`, no inline `<style>`, no `style="..."` attributes, no `on*=` attributes. Setting `element.style.x = ...` from JS is allowed.
+   - **`deloa.js` as supplied will not render correctly**: it injects a `<style>` element into its shadow root via `innerHTML`, which `style-src 'self'` blocks. Use a constructable stylesheet (`new CSSStyleSheet()` + `shadowRoot.adoptedStyleSheets`) or a `<link rel="stylesheet" href="/deloa.css">` inside the shadow root.
+   - No CDN: fonts (Inter, Noto Sans Tamil), images and scripts must be self-hosted under `public/` (`.woff2` is served). Google Fonts will be blocked.
+2. **Static paths**: path segments must start with a letter, digit or `_` and contain only `A-Z a-z 0-9 . _ -`. No dotfiles, max 200 chars. There are no clean URLs: a page other than `/` is `/name.html`.
+3. **`/` must remain the application entry** (or must forward the query string to it). Stripe returns to `/?order=<id>&checkout=return` (paid or abandoned deposit: Stripe's cancel URL is `/?order=<id>`) and `/?billing=return` (subscription). WhatsApp status links use `/?order=<id>`. If the landing page takes `/`, it has to detect these parameters and hand over to the app page with them intact.
+4. **Every POST needs the `Origin` header equal to `BASE_URL`** (same-origin `fetch` does this). JSON bodies max 100 kB. Auth is the `HttpOnly; SameSite=Strict` cookie `fo_session`; the frontend never sees a token.
+5. **Money is integer euro cents** everywhere. Never compute totals or the deposit in the browser; render `order.quote`.
+6. **Send `version`** with every `terms`, `apply` and `approve`. `409` means the agreement changed: refetch and show the new version, do not retry silently.
+
+## Routes
+
+All responses are JSON; errors are `{ "error": "<message>" }`.
+
+| Route | Who | Body | Success | Notable errors |
+|---|---|---|---|---|
+| `POST /api/signup` | anyone | `{email,password(10–128),name,role:'buyer'|'seller',language:'en'|'ta'|'fr'}` | `201 {ok}` + cookie | `409` email taken; `409` a seller already exists (sandbox: one merchant) |
+| `POST /api/login` | anyone | `{email,password}` | `200 {ok}` + cookie | `401` |
+| `POST /api/logout` | signed in | `{}` | `200 {ok}` | |
+| `GET /api/me` | signed in | | see below | `401` |
+| `POST /api/orders` | buyer | `{sellerId}` | `201` order | `403` seller |
+| `GET /api/orders/:id` | participant | | order view | `404` for anyone else |
+| `POST /api/orders/:id/message` | participant | `{text}` (≤4000) | order view with the new message | `503` no OpenAI key; `502`/`504` provider failure (nothing saved); `409` order changed meanwhile or checkout open |
+| `POST /api/orders/:id/voice` | participant | raw audio, `Content-Type` one of `audio/webm, ogg, mp4, mpeg, wav` (≤10 MB) | `{text}` — transcript only, never sent as a message | `400` format; `503` no key |
+| `POST /api/orders/:id/terms` | participant | `{version, patch}` — buyer: `product, quantity, customization, destination`; seller: `unitMinor, shippingMinor, depositPct, leadDays`. Other keys are ignored | order view | `409` stale version / checkout open; `402` plan required (only when `requireSubscription`) |
+| `POST /api/orders/:id/apply` | author of the message | `{version, messageId}` | order view | `409` proposal from an older version or not yours |
+| `POST /api/orders/:id/approve` | participant | `{version}` | order view | `400` terms incomplete; `409` stale |
+| `POST /api/orders/:id/checkout` | buyer | `{}` | order view, `checkout.url` set | `403` seller; `409` not approved; `503` no Stripe test key |
+| `POST /api/orders/:id/reconcile` | participant | `{}` | order view after the server re-reads the Checkout Session from Stripe | `409` no session yet / mismatch |
+| `POST /api/orders/:id/expire` | participant | `{}` | order view; an open session is expired at Stripe and the order returns to `approved` | |
+| `POST /api/billing/checkout` | seller | `{}` | `{billing}` with `url` | `403` buyer; `409` already active |
+| `POST /api/billing/reconcile`, `/expire` | seller | `{}` | `{billing}` | `409` nothing started |
+| `POST /api/pair` | signed in | `{}` | `{code}` | `503` while WhatsApp is disabled |
+| `POST /webhooks/stripe`, `/webhooks/whatsapp` | provider only | signed | | never call from the browser |
+
+Rate limits: 30 writes/min per user, 10 logins and 8 signups/min per address → `429`.
+
+### `GET /api/me`
+
+```
+{ user: {id,name,role,language,email,phoneLinked},
+  orders: [order view],
+  ai: bool,                  // OpenAI key present
+  stripe: bool,              // a sk_test_/rk_test_ key is present (live keys are refused)
+  wa: bool,                  // WhatsApp enabled
+  sellers: [{id,name}],
+  plan: {amount,currency,interval},
+  requireSubscription: bool,
+  billing: null (buyer) | {status:'none'|'checkout_creating'|'checkout_open'|'active'|'canceled', url, sessionId, subscriptionId} }
+```
+
+`ai`, `stripe` and `wa` say a credential is configured, not that the provider was reached. Do not render them as "live" or "verified"; keep a visible test-mode label wherever Stripe appears.
+
+### Order view
+
+```
+{ id, buyerId, sellerId,
+  version,                   // bumps when terms change; approvals and quote belong to exactly one version
+  revision,                  // bumps on every change; use it to detect "something happened"
+  status: 'draft'|'approved'|'checkout_creating'|'checkout_open'|'paid',
+  terms: {product,quantity,customization,destination,unitMinor,shippingMinor,depositPct,leadDays,currency:'eur'},
+  approvals: {buyer: version|null, seller: version|null},
+  quote: null | {number,version,goods,shipping,total,deposit,balance,currency,complete},
+  parties: {buyer:{name,language}, seller:{name,language}},
+  messages: [{id,role,original,translations:{en,ta,fr},proposal:{...own-role fields only},version,appliedVersion?,at}],
+  history: [{version,terms,approvals}],
+  checkout: null | {attempt,version,total,deposit,currency,id,url},   // url is null for the seller
+  payment: null | {sessionId,paymentIntent,amount,currency},          // set only with status 'paid'
+  lastFailure?: {sessionId,version} }                                  // a delayed payment method failed
+```
+
+Facts the UI may rely on: a buyer edit clears the seller's four commercial fields; any term change resets both approvals and `status` to `draft`; terms cannot change while `checkout_creating`/`checkout_open` (expire first); `paid` is terminal. A proposal is applicable only while `message.version === order.version`.
+
+## Mascot state binding (BRAND.md state contract)
+
+Derive the state from these sources only. Priority top to bottom.
+
+| `<deloa-mascot state>` | Real source |
+|---|---|
+| `listening` | `MediaRecorder.state === 'recording'` |
+| `working` | A `fetch` to `/message` or `/voice` is in flight (set on send, cleared in `finally`) |
+| `attention` | The last request returned a non-2xx; or `order.lastFailure?.version === order.version` while not `paid`; or a refetch shows `version` increased past an approval this user had given |
+| `paid` | `order.status === 'paid'` **in a server response**. Never from `?checkout=return`, a timer or local state |
+| `ready` | `order.status` is `approved`, `checkout_creating` or `checkout_open` |
+| `review` | `status === 'draft'` and either an unapplied proposal exists for the current version or `quote?.complete` and this user's approval is not the current version |
+| `idle` | otherwise |
+
+On `?checkout=return` the page must call `POST /api/orders/:id/reconcile` and render whatever status comes back; an abandoned or unpaid Checkout comes back `checkout_open`. Same for `?billing=return` → `POST /api/billing/reconcile`. Play the paid animation once, on the observed transition into `paid`, not on every load of an already-paid order. No oversized mascot on the payment step; amount, currency, version and who has approved stay as text outside the character.
+
+## Not available to the frontend
+
+- WhatsApp: disabled; `wa` is `false` and `/api/pair` returns `503`. Do not show a WhatsApp entry point as working.
+- No server push: the other party's changes appear on refetch (`GET /api/orders/:id`). Polling at a modest interval is acceptable; compare `revision`.
+- No password reset, email verification, subscription cancel/invoices UI, or multi-seller support.

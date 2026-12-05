@@ -1,0 +1,19 @@
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# local data: databases, logs, demo account passwords
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
+
+# private working notes and agent tool folders
+PROGRESS.md
+.agents/
+.claude/
+
+node_modules/
+.DS_Store

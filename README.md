@@ -1,0 +1,73 @@
+# Deloa — Good deals. Beyond borders.
+
+**AI understands. Humans approve. Stripe executes and verifies payment.**
+
+Deloa turns a cross-border buyer–seller conversation into a versioned order that both sides approve, then collects the deposit through Stripe Checkout and marks it paid only when Stripe confirms it. The reference case is a French buyer ordering custom cotton bags from a Tamil-speaking manufacturer in India.
+
+Cross-Border track · Stripe × The Product Folks hackathon · December 2026
+
+![Deloa landing page](docs/screenshots/20-landing-hero-1440.png)
+
+## What works
+
+| Capability | Status |
+|---|---|
+| Buyer and seller accounts, roles, English / French / Tamil interface | Working |
+| Living agreement: versioned terms, server-calculated totals in integer cents, approvals tied to one version | Working, 32 automated tests |
+| Deposit through Stripe hosted Checkout (test mode) | Verified against the real Stripe sandbox |
+| Payment confirmation by signed webhook and by server-side retrieval | Verified against the real Stripe sandbox |
+| Declined card, cancelled Checkout, duplicate webhook events | Verified against the real Stripe sandbox |
+| Exporter subscription (Deloa's own revenue) and its cancellation | Verified against the real Stripe sandbox |
+| Translation and term extraction (OpenAI Responses, structured output) | Implemented; verified only against local fixtures. Real calls are pending API credits |
+| Voice notes (browser recording, OpenAI transcription) | Recording and upload work; transcription not yet verified |
+| WhatsApp Cloud API adapter | Code present, disabled, never connected. Do not treat as working |
+
+No real money can move: the server refuses any Stripe key that is not a test key. Evidence for each row is in [docs/TESTING.md](docs/TESTING.md).
+
+## Run it
+
+Requires Node.js 22.13 or later. There is nothing to install: no dependencies, no build step.
+
+```sh
+cp .env.example .env     # then fill in the keys below
+npm test                 # 32 tests, no network or keys needed
+npm start                # http://localhost:3000
+```
+
+| Variable | Needed for | Notes |
+|---|---|---|
+| `OPENAI_API_KEY` | Translation, extraction, voice | Without it, terms can still be typed into the edit forms |
+| `STRIPE_SECRET_KEY` | Checkout and subscription | Must start with `sk_test_` or `rk_test_`; a restricted test key with Checkout Sessions write access is enough |
+| `STRIPE_WEBHOOK_SECRET` | Signed webhooks | Printed by `stripe listen --print-secret` |
+| `REQUIRE_SUBSCRIPTION` | Optional | `true` makes the exporter subscribe before quoting |
+
+For webhooks, install the [Stripe CLI](https://docs.stripe.com/stripe-cli) and run `npm run webhooks` in a second terminal. Without it, payment is still confirmed when the buyer returns from Checkout, because the server re-reads the session from Stripe.
+
+Create the manufacturer account first (the sandbox supports one merchant), then the buyer in a private window. Pay with Stripe's test card `4242 4242 4242 4242`.
+
+`npm run demo:reset` prepares a clean demo on a separate database with a French buyer and a Tamil Nadu manufacturer, and runs the server and webhook forwarder in the background. `npm run demo:status` reports what is running and whether OpenAI credits are available. See [docs/DEMO.md](docs/DEMO.md).
+
+## How it is built
+
+```
+Browser (HTML, CSS, JS; no framework, strict CSP)
+   │  same-origin JSON, HttpOnly session cookie
+Node HTTP server (src/server.mjs) ── SQLite (node:sqlite)
+   ├─ src/domain.mjs      order state machine, quotation, approvals, payment matching
+   └─ src/providers.mjs   OpenAI, Stripe, WhatsApp calls and signature checks
+```
+
+- **Money** is integer euro cents, calculated only on the server.
+- **AI output is a proposal.** It can never approve, set a price for the buyer, or start a payment. Each side applies its own proposal and approves a specific version.
+- **Any change to terms** creates a new version and clears both approvals.
+- **Paid** is set only from a Stripe session that matches the order, version, attempt, amount, currency and test mode.
+
+More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API_CONTRACT.md](docs/API_CONTRACT.md), [docs/STRIPE.md](docs/STRIPE.md), [docs/SECURITY.md](docs/SECURITY.md), [docs/ONE_PAGER.md](docs/ONE_PAGER.md).
+
+## Limits
+
+This is a hackathon prototype, not a production service. It supports one manufacturer, EUR only and France as the destination. There is no email verification, password reset, tax or customs calculation, escrow, payout routing, or subscription self-service. Accepting real export payments from India needs an activated Stripe India account and the items listed in [docs/STRIPE.md](docs/STRIPE.md).
+
+## Licence and credits
+
+Original code is released under the [MIT licence](LICENSE). Bundled third-party files keep their own licences: Motion (MIT, `public/vendor/MOTION-LICENSE.md`) and Inter (SIL OFL, `public/fonts/OFL.txt`). The Stripe wordmark is Stripe's trademark, used to state that payments are powered by Stripe. Deloa is an independent project and is not affiliated with or endorsed by Stripe or OpenAI.

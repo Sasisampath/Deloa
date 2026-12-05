@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F8FC">
+<title>Deloa — Good deals. Beyond borders.</title>
+<link rel="icon" href="/mascot/deloa-idle.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/vendor/motion.js"></script>
+<script defer src="/i18n.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body data-view="loading">
+<div class="mesh" data-show="landing auth app" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i></div>
+<header class="top">
+  <a class="brand" href="/" aria-label="Deloa"><span class="mascot mark" data-only="idle"></span><span class="wordmark">Deloa</span></a>
+  <span class="chip test" data-i18n="sandbox"></span>
+  <nav class="topnav" aria-label="Main">
+    <a class="navlink" href="#how" data-show="landing" data-i18n="navHow"></a>
+    <a class="navlink" href="#business" data-show="landing" data-i18n="navBiz"></a>
+    <label class="langpick" data-show="landing auth"><span class="sr" data-i18n="language"></span>
+      <select id="langpick"><option value="en">English</option><option value="fr">Français</option><option value="ta">தமிழ்</option></select></label>
+    <button type="button" id="navsignin" class="quiet" data-show="landing" data-i18n="signin"></button>
+    <button type="button" id="navstart" class="primary small" data-show="landing" data-i18n="getStarted"></button>
+    <span id="who" class="who" data-show="app"></span>
+    <button type="button" id="logout" class="quiet" data-show="app" data-i18n="signout"></button>
+  </nav>
+</header>
+
+<main>
+  <section id="landing" hidden>
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrowTrade"></p>
+        <h1 class="display"><span data-i18n="hero1"></span> <span class="accent" data-i18n="hero2"></span></h1>
+        <p class="lead" data-i18n="heroP"></p>
+        <div class="cta">
+          <button type="button" id="herostart" class="primary large"><span data-i18n="startDeal"></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <a class="btn ghost large" href="#how"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.8v10.4L15.2 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span data-i18n="seeHow"></span></a>
+        </div>
+        <ul class="feats">
+          <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-3.5 3v-3a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-i18n="feat1"></span></li>
+          <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h12v13H4zM7 7.5h6M7 10.5h6M7 13.5h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="feat2"></span></li>
+          <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5h15v9h-15zM2.5 8.5h15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-i18n="feat3"></span></li>
+        </ul>
+        <p class="fine" data-i18n="heroFine"></p>
+      </div>
+      <div class="hero-art" role="img" aria-labelledby="demotag">
+        <span class="orbit"></span>
+        <span class="mascot hero-mascot" data-only="idle" data-hero="1"></span>
+        <p class="bubble b1" data-i18n="demoBuyer"></p>
+        <p class="bubble b2" data-i18n="demoDeloa"></p>
+        <div class="minisheet">
+          <p class="minihead"><span class="chip" data-i18n="livingDeal"></span><span id="demotag" class="fine" data-i18n="demoTag"></span></p>
+          <p class="miniproduct"><span class="bag"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.5h12l-.8 9H4.8zM7.2 7.5V6a2.8 2.8 0 0 1 5.6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><small data-i18n="product"></small><b data-i18n="demoProduct"></b></span></p>
+          <dl>
+            <div><dt data-i18n="quantity"></dt><dd data-units="100"></dd></div>
+            <div><dt data-i18n="unitMinor"></dt><dd data-money="250"></dd></div>
+            <div class="sum"><dt data-i18n="demoTotal"></dt><dd data-money="25000"></dd></div>
+            <div class="sum"><dt data-i18n="demoDeposit"></dt><dd data-money="7500"></dd></div>
+          </dl>
+          <p class="miniagreed"><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="m6 10.3 2.7 2.7L14.2 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="demoAgreed"></span></p>
+          <p class="miniready"><span data-i18n="demoReady"></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+        </div>
+      </div>
+    </div>
+
+    <p class="built"><span data-i18n="builtWith"></span> <b class="openai">OpenAI</b> <span data-i18n="and"></span> <img class="stripe" src="/brand/stripe.svg" alt="Stripe" width="60" height="25"></p>
+
+    <section id="how" class="how" data-reveal>
+      <h2 class="section-title" data-i18n="flowH"></h2>
+      <p class="section-sub" data-i18n="flowSub"></p>
+      <ol class="steps" id="steps" data-step="0">
+        <li>
+          <div class="stepcard" aria-hidden="true">
+            <p class="row"><span class="avatar"><svg class="ico" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.2" fill="currentColor"/><path d="M3.8 17a6.2 6.2 0 0 1 12.4 0z" fill="currentColor"/></svg></span><span class="say1" data-i18n="s1a"></span></p>
+            <p class="row"><span class="mascot tiny" data-only="idle"></span><span class="say2" data-i18n="s1b"></span></p>
+          </div>
+          <div class="steptext"><button type="button" class="num" data-go="0" aria-pressed="false">1</button><div><h3 data-i18n="flow1T"></h3><p data-i18n="flow1P"></p></div></div>
+        </li>
+        <li>
+          <div class="stepcard" aria-hidden="true">
+            <p class="cardhead"><svg class="ico" viewBox="0 0 20 20"><path d="M5 2.8h7l3 3v11.4H5zM7.5 9h5M7.5 12h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="agreement"></span></p>
+            <dl>
+              <div><dt data-i18n="product"></dt><dd data-i18n="demoProduct"></dd></div>
+              <div><dt data-i18n="quantity"></dt><dd data-units="100"></dd></div>
+              <div><dt data-i18n="unitMinor"></dt><dd data-money="250"></dd></div>
+              <div class="sum"><dt data-i18n="demoTotal"></dt><dd data-money="25000"></dd></div>
+            </dl>
+            <p class="miniagreed"><svg class="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9"/><path d="m6 10.3 2.7 2.7L14.2 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="demoAgreed"></span></p>
+          </div>
+          <div class="steptext"><button type="button" class="num" data-go="1" aria-pressed="false">2</button><div><h3 data-i18n="flow2T"></h3><p data-i18n="flow2P"></p></div></div>
+        </li>
+        <li>
+          <div class="stepcard receipt" aria-hidden="true">
+            <svg class="tick big" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9"/><path d="m6 10.3 2.7 2.7L14.2 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="rtitle" data-i18n="payReceived"></p>
+            <p class="ramount" data-money="7500"></p>
+            <p class="fine" data-i18n="demoDeposit"></p>
+          </div>
+          <div class="steptext"><button type="button" class="num" data-go="2" aria-pressed="false">3</button><div><h3 data-i18n="flow3T"></h3><p data-i18n="flow3P"></p>
+            <p class="powered"><span data-i18n="poweredBy"></span> <img class="stripe" src="/brand/stripe.svg" alt="Stripe" width="48" height="20"></p></div></div>
+        </li>
+      </ol>
+      <p class="fine center" data-i18n="illusNote"></p>
+    </section>
+
+    <section class="langbar" data-reveal>
+      <svg class="globe" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="7" ry="16"/><path d="M4 20h32M6.5 12h27M6.5 28h27"/></g></svg>
+      <div class="langtext"><h2 data-i18n="langH"></h2><p data-i18n="langP"></p></div>
+      <div class="langpills" role="group" aria-labelledby="langpillslabel">
+        <span id="langpillslabel" class="sr" data-i18n="language"></span>
+        <button type="button" class="pill" data-lang="en" lang="en">English</button>
+        <button type="button" class="pill" data-lang="fr" lang="fr">Français</button>
+        <button type="button" class="pill" data-lang="ta" lang="ta">தமிழ்</button>
+      </div>
+    </section>
+
+    <section class="meet" data-reveal>
+      <div class="meet-copy"><h2 class="section-title" data-i18n="meetH"></h2><p class="lead" data-i18n="meetP"></p></div>
+      <ul class="states">
+        <li><span class="mascot" data-only="listening"></span><h3 data-i18n="stListenT"></h3><p data-i18n="stListenP"></p></li>
+        <li><span class="mascot" data-only="working"></span><h3 data-i18n="stWorkT"></h3><p data-i18n="stWorkP"></p></li>
+        <li><span class="mascot" data-only="agreed"></span><h3 data-i18n="stAgreedT"></h3><p data-i18n="stAgreedP"></p></li>
+      </ul>
+    </section>
+
+    <section id="business" class="usecases" data-reveal>
+      <article class="usecase">
+        <p class="kicker" data-i18n="ucBuyerK"></p>
+        <h2 data-i18n="ucBuyerH"></h2>
+        <ul class="checks"><li data-i18n="ucBuyer1"></li><li data-i18n="ucBuyer2"></li><li data-i18n="ucBuyer3"></li></ul>
+        <button type="button" class="link arrow" data-start="buyer"><span data-i18n="ucBuyerCta"></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </article>
+      <article class="usecase">
+        <p class="kicker" data-i18n="ucSellerK"></p>
+        <h2 data-i18n="ucSellerH"></h2>
+        <ul class="checks"><li data-i18n="ucSeller1"></li><li data-i18n="ucSeller2"></li><li data-i18n="ucSeller3"></li></ul>
+        <button type="button" class="link arrow" data-start="seller"><span data-i18n="ucSellerCta"></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </article>
+    </section>
+
+    <section class="band" data-reveal>
+      <span class="mesh dark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h2 data-i18n="ctaH"></h2>
+      <button type="button" id="bandstart" class="large onband"><span data-i18n="ctaB"></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+  </section>
+
+  <section id="auth" hidden>
+    <div class="auth-side">
+      <span class="mascot large" id="authmascot"></span>
+      <h1 id="authheading" class="title"></h1>
+      <p id="authlead" class="lead"></p>
+    </div>
+    <form id="authform" class="authform" autocomplete="on">
+      <fieldset class="choice" data-signup>
+        <legend data-i18n="role"></legend>
+        <label class="card-radio"><input type="radio" name="role" value="buyer" checked><span><b data-i18n="roleBuyer"></b><small data-i18n="roleBuyerHint"></small></span></label>
+        <label class="card-radio"><input type="radio" name="role" value="seller"><span><b data-i18n="roleSeller"></b><small data-i18n="roleSellerHint"></small></span></label>
+      </fieldset>
+      <fieldset class="segment" data-signup>
+        <legend data-i18n="language"></legend>
+        <label><input type="radio" name="language" value="en"><span>English</span></label>
+        <label><input type="radio" name="language" value="fr"><span>Français</span></label>
+        <label><input type="radio" name="language" value="ta"><span>தமிழ்</span></label>
+      </fieldset>
+      <label class="field" data-signup><span data-i18n="name"></span><input name="name" autocomplete="name" maxlength="80"></label>
+      <label class="field"><span data-i18n="email"></span><input name="email" type="email" autocomplete="email" required></label>
+      <label class="field"><span data-i18n="password"></span><input name="password" type="password" minlength="10" maxlength="128" autocomplete="current-password" required><small data-signup data-i18n="passwordHint"></small></label>
+      <p id="autherror" class="formerror" role="alert"></p>
+      <button class="primary large" data-i18n="continue"></button>
+      <button type="button" id="toggle" class="link"></button>
+    </form>
+  </section>
+
+  <section id="workspace" hidden>
+    <div id="companion" class="companion">
+      <span class="mascot" id="mascot"></span>
+      <div class="say">
+        <h1 id="hello" class="title" hidden></h1>
+        <p class="label">Deloa <span id="verified" class="chip ok" hidden></span></p>
+        <p id="notice" class="line" role="status" aria-live="polite"></p>
+      </div>
+      <div id="newdeal" class="companion-actions"></div>
+    </div>
+
+    <nav id="orders" class="orders" hidden></nav>
+
+    <section id="deal" class="deal" hidden data-pane="talk">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-talk" data-pane="talk" data-i18n="tabTalk"></button>
+        <button type="button" role="tab" id="tab-deal" data-pane="deal"><span data-i18n="tabDeal"></span> <span id="tabstate" class="tabstate"></span></button>
+      </div>
+
+      <div class="thread" id="pane-talk">
+        <div id="messages" class="messages"></div>
+        <form id="composer" class="composer">
+          <textarea id="message" rows="2" maxlength="4000" required data-i18n-placeholder="placeholder"></textarea>
+          <div class="composer-row">
+            <button type="button" id="record" class="quiet mic"></button>
+            <label class="quiet filebtn"><span data-i18n="upload"></span><input id="audio" type="file" accept="audio/*" class="sr"></label>
+            <button class="primary" id="send" data-i18n="send"></button>
+          </div>
+        </form>
+        <p id="lockednote" class="muted" hidden></p>
+      </div>
+
+      <article class="sheet" id="pane-deal">
+        <div class="sheet-head">
+          <div><h2 class="sheet-title" data-i18n="dealTitle"></h2><p id="quoteno" class="mono"></p></div>
+          <span id="version" class="versionchip"></span>
+        </div>
+        <ol id="rail" class="rail"></ol>
+        <dl id="terms" class="terms"></dl>
+        <div id="quote" class="quote"></div>
+        <p id="resetnote" class="resetnote" hidden></p>
+        <div id="seals" class="seals"></div>
+        <div id="status" class="status"></div>
+        <div id="actions" class="actions"></div>
+        <details id="editor" class="editor"><summary id="editorsum"></summary><form id="termsform"></form></details>
+        <p class="fine" data-i18n="estimate"></p>
+      </article>
+    </section>
+
+    <div id="newdeal2" class="newdeal-alt"></div>
+    <div class="system">
+      <div id="plan" class="plan" hidden></div>
+      <div id="wa"></div>
+      <ul id="caps" class="caps"></ul>
+    </div>
+  </section>
+</main>
+<footer class="foot"><p class="footbrand"><span class="wordmark">Deloa</span><span data-i18n="brandLine"></span></p><p data-i18n="footer"></p></footer>
+</body>
+</html>

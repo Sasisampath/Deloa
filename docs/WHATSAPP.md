@@ -1,0 +1,11 @@
+# WhatsApp Cloud API integration
+
+Policy gate: Meta's Business Solution Terms restrict AI providers where AI is the primary functionality made available, with certain region exceptions. Deloa is AI-core, so a commerce-only purpose does NOT guarantee eligibility. Confirm the exact business use case with Meta/organizers; do not enable for unapproved use. Web remains the core product regardless. No unofficial WhatsApp Web client, no scraping, no cold messages.
+
+## Included adapter (untested externally)
+- Default WHATSAPP_ENABLED=false. Create an authorized Meta business test app, add test recipient numbers, configure exact Graph version, phone number ID, token, app secret and verification token. Use public HTTPS endpoint with persistent runtime; set BASE_URL accordingly. Register callback /webhooks/whatsapp, verify GET challenge, subscribe to messages. Signed POST validates X-Hub-Signature-256 over raw body and correct phone ID.
+- Signed-in user generates a short-lived single-use pairing code, sends `LINK <code>` from their WhatsApp account. Do not infer identity from a supplied phone number alone.
+- Send `ORDER <order UUID> <message>`; if exactly one editable order, plain message or voice note is allowed. Audio download checks approved HTTPS host, size and MIME; OpenAI transcribes then extracts proposal. Review exact terms through authenticated web link. Send `STATUS <order UUID>` to receive latest status and, for buyer only, existing checkout URL. This is inbound-triggered; no unsolicited pushes.
+- Current basic event tracking is insufficient for concurrent deliveries and crash/retry atomicity. Implement durable unique message ID, transactionally persist inbound message and queue outbound reply, retries, status/error logs, dedupe and retention. Meta media hosts/format need actual verification; adjust allowlist using official docs, never blindly fetch arbitrary URL. Add unlink/consent, opt-out, localized messages and templates; check service window rules before proactive messaging. Do not claim automated confirmations until built and tested.
+
+If Meta test setup or terms prohibit use, disable adapter and demonstrate web text/voice plus Stripe, clearly disclose WhatsApp not active. Do not misrepresent a simulated phone screenshot as real integration.

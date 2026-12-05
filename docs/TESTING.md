@@ -1,0 +1,45 @@
+# Verification record
+
+Executed in this environment: Node v22.16.0, `npm test` — 12/12 passed. `node --check src/server.mjs` and `node --check public/app.js` passed. Local HTTP smoke using separate cookie jars: manufacturer and buyers signup, per-order access denied to outsider, create order, enter requirements and commercial terms, both approve, missing Stripe key returns 503 without changing approved state, revision resets offer, missing AI key returns 503. All smoke assertions passed. SQLite is experimental in this runtime.
+
+Not executed: browser visual test, actual OpenAI requests, audio file transcription, actual Stripe checkout/webhook, WhatsApp Cloud API, hosting, provider network integration, full privacy/security review. No credentials available and environment has no external package-network access. Domain test payment objects and signatures are fixtures, not real Stripe transactions.
+
+Before claiming completion: test two actual browser sessions, real provider output, real sandbox session and webhook, repeated/reordered delivery, wrong amount/currency and stale version, expiry/payment race, localized order fields and voice note, mobile layout, accessible controls, and WhatsApp identity/consent/retries. Confirm SaaS revenue billing separately.
+
+## 2026-12-04 update
+
+Node v26.7.0, `npm test` — 31/31 passed (17 domain, 14 HTTP). `tests/http.test.mjs` starts the real server with a temporary database and drives the complete journey over HTTP: seller signup, buyer signup, French enquiry, proposal, Tamil quote, approvals, Checkout, verified payment; plus revisions, outdated quotations, abandoned/expired/failed payments, unauthorized access, bad signature, wrong amount, live-mode event, duplicate and late webhook events, the exporter subscription lifecycle, voice upload and WhatsApp-disabled responses.
+
+In that file OpenAI and Stripe are local fixtures, reachable only when the server runs with `NODE_ENV=test` (`OPENAI_BASE_URL`, `STRIPE_BASE_URL` are ignored otherwise). They are not evidence of real provider behaviour.
+
+Browser check in Chromium at desktop width and 375x812: sign-in, French buyer and Tamil seller views, proposal reveal and apply, quotation, approval merge, checkout round trip, paid state, and the honest configuration errors shown with no keys.
+
+Still not executed: every real OpenAI, Stripe and WhatsApp call; microphone recording; Safari and physical phones; `REQUIRE_SUBSCRIPTION=true`.
+
+## 2026-12-05: real Stripe sandbox results
+
+`npm test` — 32/32. The runs below used the real Stripe test-mode API on an isolated instance with a throwaway database and `@example.test` accounts. Hosted Checkout was paid with Stripe's published test cards.
+
+| Check | Result |
+|---|---|
+| Deposit Checkout Session created (EUR, 30% of the agreed total) | Pass |
+| Order stays unpaid until Stripe confirms; redirect alone does nothing | Pass |
+| Paid by server-side retrieval on return | Pass. Stripe reports `status: complete`, `payment_status: paid`, `livemode: false` |
+| Paid by signed `checkout.session.completed` alone (browser signed out) | Pass |
+| Bad or missing webhook signature | Pass, 401 |
+| Declined card `4000 0000 0000 0002` | Pass. Order stays `checkout_open` |
+| Buyer cancels the open Checkout | Pass. Session expired at Stripe; order back to `approved` with approvals intact |
+| Same event resent twice | Pass. No state change |
+| Exporter subscription paid | Pass. `active` in the app and at Stripe (EUR 29.00 per month, test mode) |
+| `customer.subscription.updated` while still active at Stripe | Pass. App stays `active` |
+| Subscription cancelled at Stripe | Pass. App shows `canceled` from the signed event |
+| Checkout `locale` and `adaptive_pricing` | Pass. `fr` for a French buyer; Adaptive Pricing disabled on both session types |
+| Voice recording in the browser | Pass with a simulated microphone in headless Chromium: about 42 kB of `audio/webm` uploaded and forwarded |
+| Mascot states on real server responses | Pass: idle, listening, working, attention, agreed, paid celebration once, none under reduced motion |
+
+Not verified:
+
+- Real OpenAI translation, extraction and transcription. The key and both models are accepted by OpenAI, but the account has no credits (`insufficient_quota`). These paths are covered by fixture tests only.
+- `unpaid` and `past_due` subscription branches, and `checkout.session.async_payment_failed`: fixture tests only.
+- WhatsApp: never connected.
+- Safari, physical phones, a physical microphone, 3-D Secure cards.
