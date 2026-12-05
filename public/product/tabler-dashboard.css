@@ -1,0 +1,91 @@
+/* Deloa's theme and integration with the existing device shell. Components are from Tabler. */
+body[data-view="app"] .display-glass { background: #f6f8fb; }
+#workspace[data-bs-theme="light"] {
+  --tblr-primary: #564ef0;
+  --tblr-black: #242424;
+  --tblr-white: #fff;
+  --tblr-bg-surface: #fff;
+  --tblr-bg-surface-secondary: #f6f8fb;
+  --tblr-body-bg: #f6f8fb;
+  --tblr-body-color: #242424;
+  --tblr-success: #14ae5d;
+  --tblr-warning: #f7cf66;
+  --tblr-danger: #e5484d;
+  --tblr-success-text-emphasis: #086033;
+  --tblr-warning-text-emphasis: #664c07;
+  --tblr-danger-text-emphasis: #91282c;
+  padding: 0;
+}
+#workspace :where(button) { min-height: 0; }
+#workspace :where(input, select, textarea) { min-height: 0; }
+#workspace :where(button:not(.btn)) {
+  font: inherit;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  color: inherit;
+}
+#workspace button:active { transform: none; }
+#workspace .page-title:focus { outline: none; }
+#workspace .navbar-brand .agent-word {
+  font-family: Inter, sans-serif;
+  font-size: 1.55rem;
+  font-weight: 750;
+  letter-spacing: -.075em;
+  line-height: 1;
+  color: var(--tblr-body-color);
+  text-decoration: none;
+  padding: 0;
+}
+#workspace .navbar-toggler { min-height: 2.75rem; min-width: 2.75rem; }
+#workspace .navbar-side { margin-inline-start: auto; }
+#workspace .navbar-collapse > nav { width: 100%; }
+#workspace .nav-link[aria-current="page"] { color: var(--tblr-primary); }
+#workspace .navbar-footer { width: 100%; }
+#workspace .navbar-footer .nav-link-title { min-width: 0; }
+#workspace .navbar-footer .avatar { flex-shrink: 0; }
+#workspace :is(#dashboard-feedback, #deal-alert, #business-link-feedback, #ask-status, #actions):empty { display: none; }
+#workspace .table-responsive { overflow-x: auto; }
+#workspace .table-responsive:focus-visible { outline-offset: -2px; }
+#workspace :is(.page-wrapper, .dash-deal-column, #ask-card, #ask-transcript) { min-width: 0; }
+#workspace .dash-chat-sidebar, #workspace .dash-settings-nav { border-inline-end: var(--tblr-border-width) solid var(--tblr-border-color); }
+#workspace #ask-deal-list .nav-link { border-radius: 0; }
+#workspace #ask-transcript { min-height: 17rem; max-height: 52vh; }
+#workspace #ask-deal-list { max-height: 50vh; overflow-y: auto; }
+#workspace #dashboard-face { width: 2rem; height: 2rem; padding: .35rem; background: var(--tblr-primary); flex: 0 0 2rem; }
+#workspace #dashboard-face svg { width: 100%; height: 100%; }
+#workspace #ask-text { resize: vertical; }
+#workspace :is(.chat-bubble-body, .dash-enquiry-message, .dash-break) { overflow-wrap: anywhere; white-space: pre-wrap; }
+#workspace .dash-enquiry-message { margin-bottom: 0; }
+#workspace #deal-enquiry-source > .btn { align-self: flex-start; }
+#workspace #terms th { width: 42%; }
+#workspace #quote td:last-child { white-space: nowrap; }
+#workspace #quote-table:has(tbody:empty) { display: none; }
+#workspace #seals .badge { white-space: normal; }
+#workspace #status:empty { display: none; }
+#workspace .steps { --tblr-steps-color: var(--tblr-success); padding-inline-start: 0; }
+#workspace .steps .step-item.active::before { background: var(--tblr-primary); }
+#workspace :is(#orders, #enquiry-inbox) :is(.list-group-item, .btn) { text-align: start; }
+#workspace #orders .list-group-item { white-space: normal; }
+#workspace #termsform label { display: block; }
+#workspace #termsform label .form-label { margin-bottom: .375rem; }
+#workspace .btn > .icon { flex-shrink: 0; }
+#workspace #ask-record[aria-pressed="true"] { color: var(--tblr-danger-text-emphasis); }
+@media (min-width: 992px) {
+  #workspace .navbar-vertical .navbar-collapse { display: flex; flex-direction: column; align-items: stretch; }
+  #workspace .navbar-vertical .navbar-footer { margin-top: auto; }
+  #workspace .navbar-vertical .navbar-side { order: 0; margin: .75rem 1rem; align-self: flex-start; }
+}
+@media (max-width: 991.98px) {
+  #workspace .dash-chat-sidebar { border-inline-end: 0; }
+  #workspace .navbar-footer { padding-bottom: .5rem; }
+}
+@media (max-width: 767.98px) {
+  #workspace .dash-settings-nav { border-inline-end: 0; border-bottom: var(--tblr-border-width) solid var(--tblr-border-color); }
+}
+@media print {
+  body[data-view="app"] :is(.device, .display-glass, .scrollport) { position: static; height: auto; overflow: visible; }
+  #workspace #pane-deal { display: block !important; }
+  #workspace .dash-deal-column { width: 100%; }
+}

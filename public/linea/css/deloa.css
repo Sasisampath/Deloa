@@ -1,0 +1,98 @@
+/* Brand and content adaptations layered over the original Linea styles. */
+@font-face {
+  font-family: "Noto Sans Tamil";
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  src: url(/linea/assets/noto-sans-tamil.woff2) format("woff2");
+  unicode-range: U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC;
+}
+
+@layer tokens {
+  :root {
+    --color-1: #242424;
+    --color-2: #fff;
+    --color-3: #f2ecfa;
+    --color-4: #c1b4ff;
+    --color-5: #595263;
+    --color-6: #24164d;
+    --color-7: #eadfff;
+    --color-8: #30214a;
+    --color-9: #ded3e7;
+    --deloa-violet: #564ef0;
+  }
+}
+
+.m-btn,.m-btn-3 { background:var(--deloa-violet); color:var(--color-2); }
+.m-btn { box-shadow:0 .75rem 1.75rem -.75rem #564ef0d9; }
+.m-caption__wave i { background:var(--deloa-violet); }
+.m-caption-2 .m-caption__wave i { background:var(--color-1); }
+
+#hero {
+  background:radial-gradient(ellipse at 27% 55%,#5d38a8aa,transparent 62%),
+    radial-gradient(ellipse at 2% 94%,#d63d9a75,transparent 37%),
+    var(--color-6);
+}
+#hero .hero__eyebrow { color:#f0e4ff; letter-spacing:.085em; margin-bottom:.75rem; }
+#hero .hero__shade {
+  background:linear-gradient(180deg,#2514436b,transparent 32%),
+    linear-gradient(90deg,#21113beb,#351d6bc4 32%,#51247431 61%,transparent 80%),
+    radial-gradient(ellipse at 100% 98%,#ffc06c65,transparent 56%);
+}
+#calls .calls__sheet {
+  background:radial-gradient(ellipse at 93% 33%,#6667e199,transparent 47%),
+    radial-gradient(ellipse at 7% 103%,#bc408255,transparent 57%),
+    linear-gradient(156deg,#26184b,#2a1b61 59%,#281b52);
+}
+#calls .calls__head-copy { background:transparent; }
+#rooms .rooms__sheet {
+  background:radial-gradient(ellipse at 100% 7%,#d6746459,transparent 55%),
+    radial-gradient(ellipse at 0% 86%,#6d55d091,transparent 64%),
+    linear-gradient(138deg,#25203b,#422259 56%,#39234b);
+}
+#start .start__sheet {
+  background:radial-gradient(ellipse at 88% 2%,#ffa95c58,transparent 47%),
+    radial-gradient(ellipse at 2% 80%,#7f59f087,transparent 59%),#262233;
+}
+
+#listen .listen__source { position:absolute; z-index:1; top:18%; inset-inline:1.75rem; pointer-events:none; }
+#listen .listen__source p { color:white; margin-bottom:.55rem; max-width:32ch; text-shadow:0 1px 4px #242424; }
+#listen .listen__track--voice { opacity:.35; }
+#calls .phone__end { background:var(--deloa-violet); color:white; }
+#calls .phone__end .linea-face { width:1.54em; height:1.3em; stroke:none; overflow:visible; }
+.linea-face rect { fill:currentColor; transform-box:fill-box; transform-origin:50% 74%; }
+#calls .linea-face path { stroke:currentColor; stroke-width:8; fill:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .linea-face { animation:deloa-breathe 4.35s ease-in-out infinite; }
+  .linea-face rect { animation:deloa-blink 7.8s ease-in-out infinite; }
+}
+@keyframes deloa-breathe {
+  0%,100% { transform:rotate(-2deg); }
+  40% { transform:translateY(-1px) rotate(3deg) scale(1.025); }
+  69% { transform:translateY(1px) rotate(1deg); }
+}
+@keyframes deloa-blink {
+  0%,9%,13%,27%,31%,76%,80%,100% { transform:scaleY(1); }
+  11%,29%,78% { transform:scaleY(.39); }
+}
+
+#tune button.tune__ctl { border:0; font-family:inherit; cursor:pointer; }
+#tune button.tune__slider { padding:0; }
+#tune button.tune__slider::before { position:absolute; content:""; inset:-.9rem 0; }
+#tune [data-ctl="contrast"][data-preview-picked="0"] .tune__pill { animation:none; left:.25rem; }
+#tune [data-ctl="contrast"][data-preview-picked="1"] .tune__pill { animation:none; left:50%; }
+#tune [data-ctl="contrast"][data-preview-picked="0"] span:first-of-type { color:var(--color-2); }
+#tune [data-ctl="contrast"][data-preview-picked="0"] span:last-of-type { color:var(--color-1); }
+#tune [data-ctl="contrast"][data-preview-picked="1"] span:last-of-type { color:var(--color-2); }
+#tune #agreement-preview-status { max-width:65ch; }
+#voices .voices__stars { color:#4237a7; }
+#contact .contact__form a.m-field__input { text-decoration:none; display:flex; align-items:center; }
+
+@media (max-width:47.99rem) {
+  #hero .hero__shade {
+    background:linear-gradient(180deg,#21113b 0%,#3c216cde 34%,#3f24759c 61%,transparent 92%),
+      radial-gradient(ellipse at 100% 82%,#fba4694d,transparent 70%);
+  }
+  #listen .listen__source { top:11%; inset-inline:1.25rem; }
+  #listen .listen__source p { font-size:.8125rem; line-height:1.36; }
+}

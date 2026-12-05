@@ -1,0 +1,5 @@
+# Tabler vendor assets
+
+- [Tabler Core v1.8.1](https://www.npmjs.com/package/@tabler/core/v/1.8.1). The compiled CSS is scoped to `#workspace` by prefixing selectors and mapping document-root selectors to that element. Keyframe names are namespaced to avoid collisions with the onboarding animation. The compiled JavaScript retains Tabler’s original components. Source-map references were omitted because maps are outside the app’s static allowlist. The MIT notice is in `LICENSE`.
+- [Tabler Icons v3.55.0](https://www.npmjs.com/package/@tabler/icons/v/3.55.0). The selected outline SVG paths are embedded as symbols in the workspace markup. The MIT notice is in `ICONS-LICENSE`.
+- Workspace markup adapts Tabler’s [vertical layout](https://preview.tabler.io/layout-vertical.html), [dashboard](https://preview.tabler.io/), [chat](https://preview.tabler.io/chat.html), [email inbox](https://preview.tabler.io/emails.html), [invoice](https://preview.tabler.io/invoice.html), [billing](https://preview.tabler.io/billing.html) and [settings](https://preview.tabler.io/settings.html). Deloa branding and shell adaptations live in `public/product/tabler-dashboard.css`.

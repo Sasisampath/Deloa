@@ -1,0 +1,4 @@
+/* 8B Linea · MIT · 6ca6a7f */
+@layer layout {
+  .l-wrap { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: var(--space-1); }
+}

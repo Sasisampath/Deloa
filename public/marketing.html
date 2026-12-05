@@ -1,0 +1,470 @@
+<!doctype html>
+<!--
+  Free website template by 8B: https://8b.com/templates/linea/
+  Source: https://github.com/8bsite/app-landing-page-template
+  MIT License (code) https://8b.com/ · Deloa adaptation: see docs/LINEA_CREDITS.md for MIT code, Pexels photography and OFL fonts
+  Original lightweight version. Local CSS and JavaScript are extracted for Deloa’s Content Security Policy.
+  Scroll motion: 8B’s CSS scroll-driven animations and motion kit. Original revision: 6ca6a7f30887305d3330a27af7ab6e3b73f57e61.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deloa — Good deals. Beyond borders.</title>
+<meta name="description" content="Help your business speak every language, turn international enquiries into orders and get paid through Stripe.">
+<meta name="generator" content="8B Templates">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deloa — Good deals. Beyond borders.">
+<meta property="og:description" content="Help your business speak every language, turn international enquiries into orders and get paid through Stripe.">
+
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/agent/face.svg">
+
+<link rel="preload" href="/linea/assets/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/linea/css/fonts.css">
+<link rel="stylesheet" href="/linea/css/layers.css" data-8b-part="layers">
+<link rel="stylesheet" href="/linea/css/tokens.css" data-8b-part="tokens">
+<link rel="stylesheet" href="/linea/css/base.css" data-8b-part="base">
+<link rel="stylesheet" href="/linea/css/system.css" data-8b-part="system">
+<link rel="stylesheet" href="/linea/css/layout.css" data-8b-part="layout">
+<link rel="stylesheet" href="/linea/css/section-nav.css" data-8b-part="section:nav">
+<link rel="stylesheet" href="/linea/css/section-hero.css" data-8b-part="section:hero">
+<link rel="stylesheet" href="/linea/css/section-listen.css" data-8b-part="section:listen">
+<link rel="stylesheet" href="/linea/css/section-calls.css" data-8b-part="section:calls">
+<link rel="stylesheet" href="/linea/css/section-tune.css" data-8b-part="section:tune">
+<link rel="stylesheet" href="/linea/css/section-rooms.css" data-8b-part="section:rooms">
+<link rel="stylesheet" href="/linea/css/section-voices.css" data-8b-part="section:voices">
+<link rel="stylesheet" href="/linea/css/section-setup.css" data-8b-part="section:setup">
+<link rel="stylesheet" href="/linea/css/section-faq.css" data-8b-part="section:faq">
+<link rel="stylesheet" href="/linea/css/section-start.css" data-8b-part="section:start">
+<link rel="stylesheet" href="/linea/css/section-contact.css" data-8b-part="section:contact">
+<link rel="stylesheet" href="/linea/css/section-footer.css" data-8b-part="section:footer">
+<link rel="stylesheet" href="/linea/css/motion.css" data-8b-part="motion">
+<link rel="stylesheet" href="/linea/css/scene-hero.css" data-8b-part="scene:hero">
+<link rel="stylesheet" href="/linea/css/scene-listen.css" data-8b-part="scene:listen">
+<link rel="stylesheet" href="/linea/css/scene-calls.css" data-8b-part="scene:calls">
+<link rel="stylesheet" href="/linea/css/scene-tune.css" data-8b-part="scene:tune">
+<link rel="stylesheet" href="/linea/css/scene-rooms.css" data-8b-part="scene:rooms">
+<link rel="stylesheet" href="/linea/css/scene-voices.css" data-8b-part="scene:voices">
+<link rel="stylesheet" href="/linea/css/scene-setup.css" data-8b-part="scene:setup">
+<link rel="stylesheet" href="/linea/css/scene-start.css" data-8b-part="scene:start">
+<link rel="stylesheet" href="/linea/css/scene-footer.css" data-8b-part="scene:footer">
+<link rel="stylesheet" href="/linea/css/static-values.css">
+<link rel="stylesheet" href="/linea/css/deloa.css">
+<script src="/linea/js/motion-gate.js" data-8b-part="motion-gate"></script>
+</head>
+<body class="m-text" id="marketing">
+<a class="skip-link m-text-6" href="#main">Skip to content</a>
+
+<!-- Navigation and mobile menu. -->
+<header class="nav on-dark" id="nav" data-8b-section="navigation">
+  <nav class="nav__bar" aria-label="Main">
+    <a class="nav__brand" href="#hero" aria-label="Deloa, back to top">
+      <svg class="nav__mark" viewBox="0 0 40 28" aria-hidden="true"><path class="nav__mark-a" d="M14 6v6m12-6v6"/><path class="nav__mark-b" d="M9 19q11 9 22 0"/></svg>
+      <span class="nav__word m-text-5">deloa.</span>
+    </a>
+    <ul class="nav__links m-text-6" data-8b-items=":scope > li">
+      <li><a class="m-link-2" href="#listen">How it works</a></li>
+      <li><a class="m-link-2" href="#calls">Product</a></li>
+      <li><a class="m-link-2" href="#rooms">The journey</a></li>
+      <li><a class="m-link-2" href="#voices">Research</a></li>
+      <li><a class="m-link-2" href="#faq">FAQ</a></li>
+      <li><a class="m-link-2" href="#contact">Contact</a></li>
+    </ul>
+    <a class="m-btn-3 nav__cta" href="/?welcome=1"><span class="m-btn__label">Get started</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
+    <button class="m-icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </nav>
+  <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="m-icon-btn menu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <ul class="menu__links m-text-5" data-8b-items=":scope > li">
+      <li><a class="m-link-2" href="#listen">How it works</a></li>
+      <li><a class="m-link-2" href="#calls">Product</a></li>
+      <li><a class="m-link-2" href="#rooms">The journey</a></li>
+      <li><a class="m-link-2" href="#voices">Research</a></li>
+      <li><a class="m-link-2" href="#faq">FAQ</a></li>
+      <li><a class="m-link-2" href="#contact">Contact</a></li>
+    </ul>
+    <a class="m-btn" href="/?welcome=1"><span class="m-btn__label">Get started</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
+  </div>
+</header>
+
+<main id="main">
+<!-- hero: first screen: headline over a full-bleed photo, lead, proof line, button; caption chips ride curved lines across the photo (animation: scene:hero) -->
+<section class="hero on-dark" id="hero" data-8b-section="hero" aria-labelledby="hero-title">
+  <div class="hero__media">
+    <img src="/linea/assets/hero.webp" width="1600" height="1200" alt="Textile workers preparing and folding fabric in an Indian factory" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__talk" aria-hidden="true">
+    <div class="hero__draw">
+      <svg class="hero__lines">
+        <ellipse class="hero__arc hero__arc--a" pathLength="1"/>
+        <ellipse class="hero__arc hero__arc--b" pathLength="1"/>
+        <ellipse class="hero__flow hero__flow--a" pathLength="1"/>
+        <ellipse class="hero__flow hero__flow--b" pathLength="1"/>
+      </svg>
+      <div class="hero__chip hero__chip--1"><p class="m-caption"><span class="m-caption__wave"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Bonjour, I need 150 cotton bags.</span></p></div>
+      <div class="hero__chip hero__chip--2"><p class="m-caption"><span class="m-caption__wave"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">New enquiry from France</span></p></div>
+      <div class="hero__chip hero__chip--3"><p class="m-caption-2"><span class="m-caption__wave"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Quotation approved</span></p></div>
+    </div>
+  </div>
+  <div class="hero__copy l-wrap">
+    <div class="hero__intro">
+      <div><p class="hero__eyebrow m-text-6">YOUR AI INTERNATIONAL SALES TEAM</p><h1 class="m-text-2 hero__title" id="hero-title">Good deals.<br>Beyond borders.</h1></div>
+      <div class="hero__lower">
+        <p class="m-text-4 hero__lead">Help your business speak every language, turn international enquiries into orders and get paid through Stripe.</p>
+        <ul class="hero__proof m-text-6" data-8b-items=":scope > li">
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path class="hero__star" d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4l-4.2 2.4 1-4.6L1.3 6l4.7-.5z"/></svg>Multilingual enquiries</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path class="hero__tick" d="M3 8.5l3 3 7-7"/></svg>Human-approved terms</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path class="hero__tick" d="M3 8.5l3 3 7-7"/></svg>Stripe test mode</li>
+        </ul>
+        <div class="hero__actions">
+          <a class="m-btn" href="/?welcome=1" data-onboard><span class="m-btn__label">Get started</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
+          <a class="m-link m-text-6" href="#listen">See how it works</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- voice-to-text: two-panel stage: speech on one side, readable captions on the other (demo: They speak / You read) (animation: scene:listen) -->
+<section class="listen" id="listen" data-8b-section="voice-to-text" aria-labelledby="listen-title">
+  <div class="listen__sheet m-band" aria-hidden="true"></div>
+  <div class="listen__head l-wrap">
+    <h2 class="m-text-3 listen__title" id="listen-title">One conversation.<br>Two languages.</h2>
+    <p class="m-text-4 listen__lead" data-8b-motion="readAlong" data-8b-split="words">A buyer writes in French. A manufacturer reads in Tamil. Deloa keeps the original message and its translation together in the same deal.</p>
+  </div>
+  <div class="listen__hold">
+    <div class="listen__stage l-wrap">
+      <div class="listen__panels">
+        <div class="listen__panel listen__panel--voice">
+          <p class="m-text-6 listen__label">French buyer</p>
+          <div class="listen__wave" aria-hidden="true"><i class="linea-value-1"></i><i class="linea-value-2"></i><i class="linea-value-3"></i><i class="linea-value-4"></i><i class="linea-value-5"></i><i class="linea-value-6"></i><i class="linea-value-7"></i><i class="linea-value-8"></i><i class="linea-value-9"></i><i class="linea-value-10"></i><i class="linea-value-11"></i><i class="linea-value-12"></i><i class="linea-value-13"></i><i class="linea-value-14"></i><i class="linea-value-15"></i><i class="linea-value-16"></i><i class="linea-value-17"></i><i class="linea-value-18"></i><i class="linea-value-19"></i><i class="linea-value-20"></i><i class="linea-value-21"></i><i class="linea-value-22"></i><i class="linea-value-23"></i><i class="linea-value-24"></i><i class="linea-value-25"></i><i class="linea-value-26"></i><i class="linea-value-27"></i><i class="linea-value-28"></i></div>
+          <div class="listen__track listen__track--voice" aria-hidden="true"></div>
+          <div class="listen__source" lang="fr"><p class="m-text-8">Bonjour, je souhaite commander</p><p class="m-text-8">150 sacs en coton personnalisés.</p><p class="m-text-8">Pouvez-vous imprimer notre logo ?</p></div>
+        </div>
+        <div class="listen__panel listen__panel--read">
+          <p class="m-text-6 listen__label">Tamil manufacturer</p>
+          <div class="listen__track listen__track--read" data-8b-items=":scope > .listen__row" data-8b-fixed="3">
+            <div class="listen__row"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" lang="ta" data-voice="Bonjour, je souhaite commander">வணக்கம், எனக்கு 150</span></p></div>
+            <div class="listen__row"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" lang="ta" data-voice="150 sacs en coton personnalisés.">தனிப்பயன் காட்டன் பைகள் வேண்டும்.</span></p></div>
+            <div class="listen__row"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" lang="ta" data-voice="Pouvez-vous imprimer notre logo ?">எங்கள் லோகோவை அச்சிட முடியுமா?</span></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- calls: feature list beside a sticky phone whose screen builds one step per feature (animation: scene:calls) -->
+<section class="calls on-dark" id="calls" data-8b-section="calls" aria-labelledby="calls-title">
+  <div class="calls__sheet m-band-3" aria-hidden="true" data-8b-motion="bandRise"></div>
+  <div class="calls__inner l-wrap">
+    <div class="calls__head">
+      <h2 class="m-text-3" id="calls-title" data-8b-motion="captionIn" data-8b-split="lines">Meet your international sales assistant.</h2>
+      <div class="calls__head-copy">
+        <p class="m-text-4 calls__lead">Follow a sample cotton bag enquiry from your business profile to an approved deposit. This walkthrough illustrates the product.</p>
+        <a class="m-btn" href="/?welcome=1"><span class="m-btn__label">Get started</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
+      </div>
+    </div>
+    <div class="calls__grid">
+      <ul class="calls__list" data-8b-items=":scope > li" data-8b-fixed="5">
+        <li class="calls__item"><h3 class="m-text-5">Tell Deloa about your business</h3><p class="m-text-8">Answer a few questions about what you make and where you make it.</p></li>
+        <li class="calls__item"><h3 class="m-text-5">Create your international sales link</h3><p class="m-text-8">Share one permanent business link so buyers can see what you make and contact you.</p></li>
+        <li class="calls__item"><h3 class="m-text-5">Receive enquiries in your own language</h3><p class="m-text-8">Read and reply to deal messages in English, French or Tamil, with the original text available.</p></li>
+        <li class="calls__item"><h3 class="m-text-5">Turn conversations into Living Deals</h3><p class="m-text-8">Review proposed terms, adjust the quotation, and approve the same version as your buyer.</p></li>
+        <li class="calls__item"><h3 class="m-text-5">Collect approved advances through Stripe</h3><p class="m-text-8">Send the buyer to Stripe Checkout for the agreed advance. Deloa marks it paid after Stripe verifies the payment.</p></li>
+      </ul>
+      <div class="calls__aside">
+        <div class="calls__sticky">
+          <div class="calls__device">
+            <figure class="phone" aria-label="Illustrative Deloa mobile walkthrough">
+              <div class="phone__screen">
+                <div class="phone__top">
+                  <p class="phone__who">deloa.</p>
+                  <p class="phone__state"><span class="phone__dot" aria-hidden="true"></span>Illustrative walkthrough</p>
+                  <span class="phone__end" aria-hidden="true"><svg class="linea-face" viewBox="0 0 80 68" aria-hidden="true"><rect x="20.5" y="7" width="11" height="28" rx="5.5"/><rect x="48.5" y="7" width="11" height="28" rx="5.5"/><path d="M13 44 Q40 64 67 44"/></svg></span>
+                </div>
+                <p class="phone__number" data-step="2">Permanent business link</p>
+                <ol class="phone__log">
+                  <li class="phone__msg" data-step="1"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">What does your business make?</span></p></li>
+                  <li class="phone__msg phone__msg--you" data-step="3"><p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Bonjour, 150 sacs en coton.</span></p><p class="phone__note">French buyer · read in Tamil</p></li>
+                  <li class="phone__cue" data-step="4">Living Deal · review terms</li>
+                  <li class="phone__msg" data-step="4"><p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">150 cotton bags · €450 total</span></p></li>
+                  <li class="phone__msg phone__msg--you" data-step="5"><p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Both approve. €135 advance.</span></p></li>
+                </ol>
+                <p class="phone__saved" data-step="5"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Stripe Checkout · test mode</p>
+                <div class="phone__bar" aria-hidden="true">
+                  <span><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6"/></svg>Profile</span>
+                  <span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Enquiry</span>
+                  <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h1M11 10h1M15 10h1M8 14h8"/></svg>Deal</span>
+                  <span><svg viewBox="0 0 24 24"><path d="M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01"/></svg>Payment</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- caption-styles: a wall-sized sample sentence over a list of eight settings with drawn controls (animation: scene:tune) -->
+<section class="tune" id="tune" data-8b-section="caption-styles" aria-labelledby="tune-title">
+  <div class="tune__sheet m-band-2" aria-hidden="true"></div>
+  <div class="tune__inner l-wrap">
+    <div class="tune__stage">
+      <p class="tune__meta m-text-6"><span><i aria-hidden="true"></i>Agreement preview</span><span id="agreement-preview-status" aria-live="polite">Cotton bags · France · EUR</span></p>
+      <p class="tune__sample m-text-2"><span class="linea-value-29 tune__line">150 cotton bags</span> <span class="linea-value-30 tune__line">€135 deposit</span></p>
+    </div>
+    <div class="tune__body">
+      <div class="tune__head">
+        <h2 class="m-text-3" id="tune-title" data-8b-motion="captionIn" data-8b-split="lines">Your business. Your rules.</h2>
+        <p class="m-text-4">Explore an illustrative commercial agreement. These controls only change this preview. Live terms are set and approved on each deal.</p>
+      </div>
+      <ul class="tune__settings" data-8b-items=":scope > li" data-8b-fixed="8">
+        <li class="tune__row"><h3 class="m-text-5">Preferred language</h3><p class="m-text-8">Preview how a deal reads in a supported language.</p><button type="button" class="tune__ctl tune__slider" data-ctl="size" aria-label="Preferred language" data-preview-options="French|Tamil|English"><span class="tune__fill"></span><span class="tune__thumb"></span></button></li>
+        <li class="tune__row"><h3 class="m-text-5">Products</h3><p class="m-text-8">Describe what your business makes.</p><button type="button" class="tune__ctl tune__slider" data-ctl="weight" aria-label="Products" data-preview-options="Cotton bags|Canvas totes"><span class="tune__fill"></span><span class="tune__thumb"></span></button></li>
+        <li class="tune__row"><h3 class="m-text-5">Manufacturing location</h3><p class="m-text-8">Show the location on your public business profile.</p><button type="button" class="tune__ctl tune__seg" data-ctl="contrast" aria-label="Manufacturing location" data-preview-options="Tiruppur|Coimbatore"><b class="tune__pill"></b><span>Tiruppur</span><span>Coimbatore</span></button></li>
+        <li class="tune__row"><h3 class="m-text-5">Minimum order quantity</h3><p class="m-text-8">Show your minimum order on the business profile.</p><button type="button" class="tune__ctl tune__tag" aria-label="Minimum order quantity" data-preview-options="150 units|250 units">150 units</button></li>
+        <li class="tune__row"><h3 class="m-text-5">Target markets</h3><p class="m-text-8">Preview France, the current sandbox market.</p><button type="button" class="tune__ctl tune__toggle" aria-label="Target markets" data-preview-options="France"></button></li>
+        <li class="tune__row"><h3 class="m-text-5">Currency</h3><p class="m-text-8">Sandbox quotations and advances are in euros.</p><button type="button" class="tune__ctl tune__tag" aria-label="Currency" data-preview-options="EUR">EUR</button></li>
+        <li class="tune__row"><h3 class="m-text-5">Advance payment preference</h3><p class="m-text-8">Try sample advance percentages. Each deal needs approval.</p><button type="button" class="tune__ctl tune__toggle" aria-label="Advance payment preference" data-preview-options="30% advance|20% advance|40% advance"></button></li>
+        <li class="tune__row"><h3 class="m-text-5">Human approval</h3><p class="m-text-8">Both parties approve the same version before Checkout.</p><button type="button" class="tune__ctl tune__toggle" aria-label="Human approval" data-preview-options="Both parties approve"></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- in-person: horizontal track of five places with photos and caption pairs, two curved lines run through all of them (animation: scene:rooms) -->
+<section class="rooms on-dark" id="rooms" data-8b-section="in-person" aria-labelledby="rooms-title">
+  <div class="rooms__sheet m-band-4" aria-hidden="true"></div>
+  <div class="rooms__head l-wrap">
+    <h2 class="m-text-3" id="rooms-title" data-8b-motion="captionIn" data-8b-split="lines">From Tiruppur to the world.</h2>
+    <p class="m-text-4 rooms__lead" data-8b-motion="readAlong" data-8b-split="words">Follow one illustrative export order from the workshop to the buyer, through enquiry, agreement and a Stripe-verified advance.</p>
+  </div>
+  <div class="rooms__hold">
+    <div class="rooms__stage">
+      <p class="rooms__now m-text-6"><i aria-hidden="true"></i>Example order · Tiruppur to France</p>
+      <div class="rooms__track" data-8b-items=":scope > .rooms__place">
+        <svg class="rooms__lines" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="rooms__line rooms__line--a" pathLength="1" d="M0 60C40 10 80 10 120 50S200 95 240 55 320 5 360 45 440 95 480 55 560 5 600 45 680 95 720 55 800 5 840 45 920 95 1000 50"/>
+          <path class="rooms__line rooms__line--b" pathLength="1" d="M0 40C40 90 80 90 120 50S200 5 240 45 320 95 360 55 440 5 480 45 560 95 600 55 680 5 720 45 800 95 840 55 920 5 1000 50"/>
+        </svg>
+        <figure class="rooms__place">
+          <img src="/linea/assets/prepare.webp" width="1600" height="2400" alt="A textile worker operates a sewing machine" loading="lazy" decoding="async">
+          <figcaption class="rooms__label m-text-6">Prepare the products</figcaption>
+          <div class="rooms__talk">
+            <p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Cotton bags are ready to sample.</span></p>
+            <p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Share the business enquiry link.</span></p>
+          </div>
+        </figure>
+        <figure class="rooms__place">
+          <img src="/linea/assets/discover.webp" width="1600" height="1803" alt="A buyer browses a fashion product catalogue on a laptop" loading="lazy" decoding="async">
+          <figcaption class="rooms__label m-text-6">A buyer discovers your business</figcaption>
+          <div class="rooms__talk">
+            <p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Do you make branded bags?</span></p>
+            <p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Yes. See our products and minimums.</span></p>
+          </div>
+        </figure>
+        <figure class="rooms__place">
+          <img src="/linea/assets/enquire.webp" width="1600" height="2400" alt="A business owner checks a list of orders in her studio" loading="lazy" decoding="async">
+          <figcaption class="rooms__label m-text-6">An enquiry crosses languages</figcaption>
+          <div class="rooms__talk">
+            <p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Bonjour, 150 sacs personnalisés.</span></p>
+            <p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text" lang="ta">தமிழில் மொழிபெயர்க்கப்பட்டது.</span></p>
+          </div>
+        </figure>
+        <figure class="rooms__place">
+          <img src="/linea/assets/agree.webp" width="1600" height="2397" alt="Two people review paperwork and prepare an order together" loading="lazy" decoding="async">
+          <figcaption class="rooms__label m-text-6">Both parties agree</figcaption>
+          <div class="rooms__talk">
+            <p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">150 units. €450 total.</span></p>
+            <p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Both parties approve these terms.</span></p>
+          </div>
+        </figure>
+        <figure class="rooms__place">
+          <img src="/linea/assets/pay.webp" width="1600" height="2092" alt="A buyer uses a laptop and a payment card" loading="lazy" decoding="async">
+          <figcaption class="rooms__label m-text-6">Stripe verifies the advance</figcaption>
+          <div class="rooms__talk">
+            <p class="m-caption"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">€135 advance requested.</span></p>
+            <p class="m-caption-2"><span class="m-caption__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Payment verified in Stripe test mode.</span></p>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Research evidence in the original portrait and two-column card scene. -->
+<section class="voices" id="voices" data-8b-section="testimonials" aria-labelledby="voices-title">
+  <div class="voices__sheet m-band" aria-hidden="true" data-8b-motion="bandRise"></div>
+  <div class="voices__inner l-wrap">
+    <h2 class="m-text-3 voices__title" id="voices-title" data-8b-motion="captionIn" data-8b-split="lines">Built to manufacture. Struggling to sell globally.</h2>
+    <div class="voices__grid">
+      <figure class="voices__expert">
+        <div class="voices__photo"><img src="/linea/assets/manufacturer.webp" width="1600" height="1290" alt="Illustrative portrait of a tailor in his workshop" loading="lazy" decoding="async"></div>
+        <blockquote class="voices__quote m-text-4" data-8b-motion="readAlong" data-8b-split="words"><p>Making great products and selling them globally are two different skills.</p></blockquote>
+        <figcaption class="voices__who m-text-6"><span class="voices__badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><p>Manufacturer persona<br><span>Illustrative portrait</span></p></figcaption>
+      </figure>
+      <div class="voices__cols">
+        <ul class="voices__col" data-8b-items=":scope > li">
+          <li class="m-card"><p class="voices__stars m-text-5">46%</p><p class="m-text">India's exports came from MSME-related products.</p><p class="m-text-6"><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2035073" class="m-link">Ministry of MSME, FY 2023–24.</a></p></li>
+          <li class="m-card"><p class="voices__stars m-text-5">38%</p><p class="m-text">Surveyed Indian SMBs face language and cultural barriers.</p><p class="m-text-6"><a href="https://www.business-standard.com/industry/news/indian-smbs-focus-on-global-expansion-amidst-tech-operational-hurdles-124092300610_1.html" class="m-link">Payoneer &amp; Oxford Economics, 2024.</a></p></li>
+          <li class="m-card"><p class="voices__stars m-text-5">45%+</p><p class="m-text">Surveyed Indian SMBs face cross-border payment challenges.</p><p class="m-text-6"><a href="https://www.business-standard.com/industry/news/indian-smbs-focus-on-global-expansion-amidst-tech-operational-hurdles-124092300610_1.html" class="m-link">Payoneer &amp; Oxford Economics, 2024.</a></p></li>
+          <li class="m-card"><p class="voices__stars m-text-6">US$7.17 billion</p><p class="m-text">Tamil Nadu’s reported textile and apparel exports reached US$7.17 billion in FY 2023–24.</p><p class="m-text-6"><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2115276" class="m-link">Ministry of Textiles · 2025</a></p></li>
+        </ul>
+        <ul class="voices__col" data-8b-items=":scope > li">
+          <li class="m-card"><p class="voices__stars m-text-6">90%</p><p class="m-text">Nine in ten EU internet users in the survey preferred websites in their own language.</p><p class="m-text-6"><a href="https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_11_556/IP_11_556_EN.pdf" class="m-link">European Commission · 2011</a></p></li>
+          <li class="m-card"><p class="voices__stars m-text-6">44%</p><p class="m-text">44% of respondents felt they missed information because they could not understand a web page’s language.</p><p class="m-text-6"><a href="https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_11_556/IP_11_556_EN.pdf" class="m-link">European Commission · 2011</a></p></li>
+          <li class="m-card"><p class="voices__stars m-text-6">30.1%</p><p class="m-text">MSME gross value added accounted for 30.1% of India’s GDP in FY 2022–23.</p><p class="m-text-6"><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2035073" class="m-link">Ministry of MSME · 2024</a></p></li>
+          <li class="m-card"><p class="voices__stars m-text-6">18%</p><p class="m-text">Only 18% of EU internet users surveyed bought online in another language frequently or all the time.</p><p class="m-text-6"><a href="https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_11_556/IP_11_556_EN.pdf" class="m-link">European Commission · 2011</a></p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- how-it-works: three numbered step cards that stack on top of each other (animation: scene:setup) -->
+<section class="setup" id="setup" data-8b-section="how-it-works" aria-labelledby="setup-title">
+  <div class="setup__sheet m-band-2" aria-hidden="true"></div>
+  <div class="setup__inner l-wrap">
+    <div class="setup__head">
+      <h2 class="m-text-3" id="setup-title" data-8b-motion="captionIn" data-8b-split="lines">Three steps. Then go global.</h2>
+      <p class="m-text-4">The prototype includes a €29/month manufacturer subscription through Stripe Billing. Buyers pay no additional Deloa platform fee.</p>
+    </div>
+    <ol class="setup__steps" data-8b-items=":scope > li" data-8b-fixed="3">
+      <li class="linea-value-31 setup__card">
+        <p class="setup__num m-text-2" aria-hidden="true">1</p>
+        <div class="setup__copy"><h3 class="m-text-5">Create</h3><p class="m-text-8">Tell Deloa about your manufacturing business and create your sales link.</p></div>
+        <div class="setup__ui m-text-6" aria-hidden="true">
+          <p class="setup__check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Business profile saved</p>
+          <p class="setup__check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Permanent link created</p>
+          <p class="setup__check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Ready to share</p>
+        </div>
+      </li>
+      <li class="linea-value-32 setup__card">
+        <p class="setup__num m-text-2" aria-hidden="true">2</p>
+        <div class="setup__copy"><h3 class="m-text-5">Connect</h3><p class="m-text-8">Receive international enquiries and agree on commercial terms.</p></div>
+        <div class="setup__ui m-text-6" aria-hidden="true">
+          <p class="setup__option setup__option--on">New enquiry<span>France</span></p>
+          <p class="setup__option">Living Deal<span>Approved</span></p>
+        </div>
+      </li>
+      <li class="linea-value-33 setup__card on-dark">
+        <p class="setup__num m-text-2" aria-hidden="true">3</p>
+        <div class="setup__copy"><h3 class="m-text-5">Collect</h3><p class="m-text-8">Request an advance payment through Stripe and track verified payment status.</p></div>
+        <div class="setup__ui" aria-hidden="true">
+          <p class="m-caption"><span class="m-caption__wave"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Advance requested · sample order</span></p>
+          <p class="m-caption-2"><span class="m-caption__wave"><i></i><i></i><i></i><i></i></span><span class="m-caption__text">Verified by Stripe · sandbox</span></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- faq: questions and answers (native <details>) -->
+<section class="faq" id="faq" data-8b-section="faq" aria-labelledby="faq-title">
+  <div class="faq__sheet m-band" aria-hidden="true"></div>
+  <div class="faq__inner l-wrap">
+    <div class="faq__head">
+      <h2 class="m-text-3" id="faq-title" data-8b-motion="captionIn" data-8b-split="lines">Questions, answered plainly.</h2>
+      <p class="m-text-8">Ready to try the prototype? <a class="m-link" href="#contact">Open the application</a>.</p>
+    </div>
+    <div class="faq__list" data-8b-items=":scope > details">
+      <details class="faq__item"><summary class="m-text-5">Who is Deloa for?<span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text">Deloa is for small manufacturers who sell made-to-order goods internationally. The prototype starts with Indian textile manufacturers and buyers in France.</p></details>
+      <details class="faq__item"><summary class="m-text-5">Is Deloa a marketplace?<span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text">Deloa gives you a profile and a permanent enquiry link to share with buyers. Buyers come through your link. There is no marketplace or automated lead generation.</p></details>
+      <details class="faq__item"><summary class="m-text-5">How do I receive international enquiries?<span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text">Create a business profile and share your permanent link. Buyers can submit an enquiry without an account. They sign in or create an account to turn it into a Living Deal.</p></details>
+      <details class="faq__item"><summary class="m-text-5">Does my buyer need to pay for Deloa?<span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text">Buyers do not pay a Deloa platform fee. The manufacturer subscription is €29 per month in the prototype. Buyers can pay the agreed order advance through Stripe Checkout in test mode.</p></details>
+      <details class="faq__item"><summary class="m-text-5">How does Deloa handle different languages?<span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text">Deloa uses Google Gemini to translate deal messages between English, French and Tamil. The original message stays available for review.</p></details>
+      <details class="faq__item"><summary class="m-text-5">How are payments collected?<span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text">Once both parties approve, the buyer pays the agreed advance through hosted Stripe Checkout in test mode. Deloa records payment only after Stripe confirms it. The prototype does not settle live funds.</p></details>
+      <details class="faq__item"><summary class="m-text-5">Who controls the final quotation?<span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text">The manufacturer sets the commercial terms. Deloa can propose terms from messages, and both the manufacturer and the buyer must approve the same version. A term change resets the approvals.</p></details>
+      <details class="faq__item"><summary class="m-text-5">Which countries are currently supported?<span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text">The prototype supports a manufacturer in India and a buyer in France, with euro-denominated orders in Stripe’s sandbox. Other markets are outside the current transaction scope.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- call-to-action: closing call to action over a photo that opens from a small window to the full band (animation: scene:start) -->
+<section class="start on-dark" id="start" data-8b-section="call-to-action" aria-labelledby="start-title">
+  <div class="start__sheet m-band-4" aria-hidden="true"></div>
+  <div class="start__inner l-wrap">
+    <div class="start__window">
+      <img src="/linea/assets/closing.webp" width="1600" height="1067" alt="An Indian textile factory worker sews fabric" loading="lazy" decoding="async">
+    </div>
+    <div class="start__copy">
+      <h2 class="m-text-3" id="start-title" data-8b-split="words">Your next customer<br>could be anywhere.</h2>
+      <p class="m-text-4">Start your international business journey with Deloa.</p>
+      <div class="start__actions">
+        <a class="m-btn" href="/?welcome=1"><span class="m-btn__label">Get started</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
+        <a class="m-link m-text-6" href="/?workspace=1">Explore the workspace</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Product information and application entry links in the original contact layout. -->
+<section class="contact" id="contact" data-8b-section="contact" aria-labelledby="contact-title">
+  <div class="contact__sheet m-band-2" aria-hidden="true" data-8b-motion="bandRise"></div>
+  <div class="contact__inner l-wrap">
+    <div class="contact__info">
+      <h2 class="m-text-3" id="contact-title" data-8b-motion="captionIn" data-8b-split="lines">Let’s take your business global.</h2>
+      <p class="m-text-4">Create your manufacturer profile, learn how enquiries become deals, or sign in to manage your business.</p>
+      <figure class="contact__photo"><img src="/linea/assets/contact.webp" width="1600" height="1067" alt="An entrepreneur works at a table with a laptop" loading="lazy" decoding="async"></figure>
+      <ul class="contact__ways" data-8b-items=":scope > li">
+        <li><p class="m-text-6">Start</p><a class="m-link m-text-5" href="/?welcome=1">Get started</a></li>
+        <li><p class="m-text-6">Access</p><a class="m-link m-text-5" href="/?signin=1">Sign in</a></li>
+        <li><p class="m-text-6">Explore</p><a class="m-link m-text-5" href="#listen">How it works</a></li>
+      </ul>
+    </div>
+    <div class="contact__form" id="contact-form">
+      <h3 class="m-text-5">Open Deloa</h3>
+      <div class="m-field" id="contact-name"><p class="m-field__label">New to Deloa?</p><a class="m-field__input m-link-2" href="/?welcome=1">Get started with your business profile →</a></div>
+      <div class="m-field" id="contact-email"><p class="m-field__label">Already have an account?</p><a class="m-field__input m-link-2" id="market-signin" href="/?signin=1">Sign in →</a></div>
+      <div class="m-field" id="contact-message"><p class="m-field__label">Working on a deal?</p><a class="m-field__input m-link-2" href="/?workspace=1">Open the business workspace →</a></div>
+      <a class="m-btn-2" href="/?welcome=1"><span class="m-btn__label">Get started</span><span class="m-btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
+      <p class="contact__status m-text-8">France-focused prototype · Stripe test mode</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Animated wordmark, product links, attribution and prototype scope. -->
+<footer class="footer on-dark" id="footer" data-8b-section="footer" aria-labelledby="footer-title">
+  <div class="footer__sheet m-band-4" aria-hidden="true"></div>
+  <div class="footer__inner l-wrap">
+    <div class="footer__top">
+      <div class="footer__pitch">
+        <h2 class="m-text-5" id="footer-title">Good deals. Beyond borders.</h2>
+        <p class="m-text-4">Your AI international sales team.</p>
+        <a class="m-link m-text-6" href="#hero">Back to the top</a>
+      </div>
+      <div class="footer__cols m-text-6" data-8b-items=":scope > .footer__col">
+        <div class="footer__col"><h2 class="m-text-6">Product</h2><ul><li><a class="m-link-2" href="#listen">How it works</a></li><li><a class="m-link-2" href="#calls">Product</a></li><li><a class="m-link-2" href="#rooms">The journey</a></li><li><a class="m-link-2" href="#tune">Your terms</a></li></ul></div>
+        <div class="footer__col"><h2 class="m-text-6">Support</h2><ul><li><a class="m-link-2" href="/?signin=1">Sign in</a></li><li><a class="m-link-2" href="/?workspace=1">Business workspace</a></li><li><a class="m-link-2" href="#contact">Contact us</a></li><li><a class="m-link-2" href="#faq">FAQ</a></li></ul></div>
+        <div class="footer__col"><h2 class="m-text-6">Company</h2><ul><li><a class="m-link-2" href="#voices">Research</a></li><li><a class="m-link-2" href="#setup">Getting started</a></li><li><a class="m-link-2" href="/?welcome=1">Get started</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer__brand" aria-hidden="true">
+      <svg class="footer__logo" viewBox="0 0 40 28"><path class="footer__logo-a" pathLength="1" d="M14 6v6m12-6v6"/><path class="footer__logo-b" pathLength="1" d="M9 19q11 9 22 0"/></svg>
+      <p class="linea-value-34 footer__word m-text-2">deloa.</p>
+    </div>
+    <div class="footer__legal m-text-7">
+      <p>© 2026 Deloa · Design: <a href="https://8b.com/" class="linea-value-35" data-8b-credit>8B</a></p>
+      <ul data-8b-items=":scope > li"><li><a class="m-link" href="#faq">Prototype scope</a></li><li><a class="m-link" href="https://stripe.com/payments/checkout">Stripe Checkout</a></li><li><a class="m-link" href="#voices">Research sources</a></li></ul>
+    </div>
+    <p class="footer__note m-text-7">Translations and term proposals use Google Gemini. Payments and billing run through Stripe test mode. Deloa is independent of Google and Stripe.</p>
+  </div>
+</footer>
+
+<script src="/linea/js/section-script-nav.js" data-8b-part="section-script:nav" defer></script>
+<script src="/linea/js/section-script-hero.js" data-8b-part="section-script:hero" defer></script>
+<script src="/linea/js/section-script-contact.js" data-8b-part="section-script:contact" defer></script>
+<script src="/linea/js/motion-kit.js" data-8b-part="motion-kit" defer></script>
+<script src="/linea/js/scene-script-listen.js" data-8b-part="scene-script:listen" defer></script>
+<script src="/linea/js/scene-script-calls.js" data-8b-part="scene-script:calls" defer></script>
+<script src="/linea/js/scene-script-tune.js" data-8b-part="scene-script:tune" defer></script>
+<script src="/linea/js/scene-script-rooms.js" data-8b-part="scene-script:rooms" defer></script>
+<script src="/linea/js/scene-script-setup.js" data-8b-part="scene-script:setup" defer></script>
+<script src="/linea/js/preview-settings.js" defer></script>
+</body>
+</html>

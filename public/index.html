@@ -15,6 +15,10 @@
 <script defer src="/agent/voice.js"></script>
 <script defer src="/agent/profile.js"></script>
 <link rel="stylesheet" href="/product/product.css">
+<link rel="stylesheet" href="/agent/auth.css">
+<link rel="stylesheet" href="/tabler/tabler.scoped.min.css">
+<link rel="stylesheet" href="/product/tabler-dashboard.css">
+<script defer src="/tabler/tabler.min.js"></script>
 <script defer src="/product/sales.js"></script>
 <script defer src="/app.js"></script>
 </head>
@@ -31,12 +35,6 @@
     <div class="agent-mesh" aria-hidden="true"></div>
     <div class="statusbar" aria-hidden="true"><span>9:41</span><i class="island"></i><svg viewBox="0 0 60 16"><path fill="currentColor" d="M1 10h3v4H1zm5-3h3v7H6zm5-3h3v10h-3zm5-3h3v13h-3z"/><path d="M24 6q6-6 12 0m-10 3q4-4 8 0m-6 2q2-2 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="41" y="3" width="16" height="10" rx="2.5" fill="none" stroke="currentColor"/><rect x="43" y="5" width="12" height="6" rx="1" fill="currentColor"/><path d="M59 6v4" stroke="currentColor"/></svg></div>
     <div class="scrollport">
-<header class="agent-nav" data-show="auth app" hidden>
-  <a class="agent-word" href="/" aria-label="Deloa">deloa.</a>
-  <span class="chip test" data-i18n="sandbox"></span>
-  <label data-show="auth"><span class="sr" data-i18n="language"></span><select id="langpick"><option value="en">English</option><option value="fr">Français</option><option value="ta">தமிழ்</option></select></label>
-  <button type="button" id="logout" class="quiet" data-show="app" data-i18n="signout"></button>
-</header>
 <main>
   <section id="marketing" hidden>
     <header class="product-bar"><a class="agent-word" href="/">deloa.</a><nav aria-label="Main"><a href="#how">How it works</a><button type="button" class="quiet" id="market-signin" data-i18n="signin"></button><button type="button" class="primary" data-onboard>Get started</button></nav></header>
@@ -127,7 +125,7 @@
       <div class="review-copy">
         <h1 id="review-title" tabindex="-1"><span id="review-intro"></span><strong id="review-headline"></strong></h1>
         <div class="profile-summary">
-          <div class="summary-heading"><h2 id="summary-title"></h2><button type="button" id="profile-edit" aria-expanded="false" aria-controls="profile-fields"></button></div>
+          <div class="summary-heading"><strong id="summary-business"></strong><button type="button" id="profile-edit" aria-expanded="false" aria-controls="profile-fields"></button></div>
           <div id="summary-answers"></div>
           <div id="profile-fields" hidden></div>
         </div>
@@ -149,143 +147,374 @@
         <p id="answer-error" role="alert"></p>
       </form>
       <button type="button" class="scene-cta" id="scene-continue">Let's go</button>
-      <p id="profile-save-note" hidden></p>
       <p id="profile-save-error" role="alert" hidden></p>
-      <p id="review-footer" hidden>Good deals. Beyond borders.</p>
     </div>
   </section>
-  <section id="auth" hidden>
-    <button type="button" id="auth-back" class="quiet">← Back</button>
-    <div class="auth-side">
-      <span class="agent-face" data-state="idle" aria-hidden="true" id="authmascot"></span>
-      <h1 id="authheading" class="title"></h1>
-      <p id="authlead" class="lead"></p>
-    </div>
-    <form id="authform" class="authform" autocomplete="on">
-      <p id="auth-context" class="auth-context" hidden></p>
-      <fieldset class="choice" data-signup id="auth-role">
-        <legend data-i18n="role"></legend>
-        <label class="card-radio"><input type="radio" name="role" value="buyer" checked><span><b data-i18n="roleBuyer"></b><small data-i18n="roleBuyerHint"></small></span></label>
-        <label class="card-radio"><input type="radio" name="role" value="seller"><span><b data-i18n="roleSeller"></b><small data-i18n="roleSellerHint"></small></span></label>
-      </fieldset>
-      <fieldset class="segment" data-signup>
-        <legend data-i18n="language"></legend>
-        <label><input type="radio" name="language" value="en"><span>English</span></label>
-        <label><input type="radio" name="language" value="fr"><span>Français</span></label>
-        <label><input type="radio" name="language" value="ta"><span>தமிழ்</span></label>
-      </fieldset>
-      <label class="field" data-signup id="auth-name"><span data-i18n="name"></span><input name="name" autocomplete="name" maxlength="80"></label>
-      <label class="field"><span data-i18n="email"></span><input name="email" type="email" autocomplete="email" required></label>
-      <label class="field"><span data-i18n="password"></span><input name="password" type="password" minlength="10" maxlength="128" autocomplete="current-password" required><small data-signup data-i18n="passwordHint"></small></label>
-      <p id="autherror" class="formerror" role="alert"></p>
-      <button class="primary large" id="auth-submit"></button>
-      <button type="button" id="toggle" class="link"></button>
-    </form>
-  </section>
-
-  <section id="workspace" hidden>
-    <aside class="dashboard-sidebar">
-      <nav id="dashboard-nav" aria-label="Workspace">
-        <button type="button" data-section="overview"><span aria-hidden="true">◫</span>Overview</button>
-        <button type="button" data-section="ask"><span aria-hidden="true">✧</span>Ask Deloa</button>
-        <button type="button" data-section="enquiries"><span aria-hidden="true">▤</span>Enquiries</button>
-        <button type="button" data-section="deals"><span aria-hidden="true">◇</span>Living Deals</button>
-        <button type="button" data-section="payments"><span aria-hidden="true">◎</span>Payments</button>
-        <button type="button" data-section="settings"><span aria-hidden="true">⚙</span>Settings</button>
-      </nav>
-    </aside>
-    <div class="dashboard-content">
-      <div id="dashboard-feedback" role="status"></div>
-      <section id="dash-overview" data-dashboard-panel="overview">
-        <header class="dashboard-heading"><p class="product-kicker">Overview</p><h1 id="dashboard-greeting" tabindex="-1"></h1><p id="dashboard-intro"></p></header>
-        <div id="ask-home"></div>
-        <div id="overview-metrics" class="metric-grid" aria-label="Business metrics"></div>
-        <div class="overview-grid">
-          <section class="product-card business-link" id="business-link-card"><h2>Your business link</h2><p>Share your profile so buyers can send an enquiry.</p><div id="business-link-content"></div><p id="business-link-feedback" role="status"></p></section>
-          <section class="product-card"><div class="product-card-head"><h2>Recent enquiries</h2><button type="button" class="quiet" data-go-section="enquiries">View inbox</button></div><div id="dashboard-recent"></div></section>
-          <section class="product-card"><h2>Pending approvals</h2><div id="dashboard-approvals"></div></section>
-          <section class="product-card"><div class="product-card-head"><h2>Payment status</h2><button type="button" class="quiet" data-go-section="payments">View payments</button></div><div id="dashboard-payments"></div></section>
+  <section id="auth" aria-labelledby="authheading" hidden>
+    <button type="button" id="auth-back">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-i18n="authBack"></span>
+    </button>
+    <div class="auth-content">
+      <header class="auth-intro">
+        <span class="agent-word">deloa.</span>
+        <h1 id="authheading" tabindex="-1"></h1>
+        <p id="authlead"></p>
+      </header>
+      <form id="authform" class="authform" autocomplete="on">
+        <input type="hidden" name="name">
+        <input type="hidden" name="role">
+        <input type="hidden" name="language">
+        <div class="auth-field">
+          <label for="auth-email" data-i18n="email"></label>
+          <input id="auth-email" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="199" enterkeyhint="next" required>
         </div>
-      </section>
-      <section id="dash-ask" data-dashboard-panel="ask" hidden>
-        <header class="dashboard-heading"><h1 tabindex="-1">Ask Deloa</h1><p>Work through an order in your own language.</p></header><div id="ask-page"></div>
-      </section>
-      <section class="product-card ask-card" id="ask-card">
-        <span class="agent-face" id="dashboard-face" data-state="idle" aria-hidden="true"></span>
-        <div><h2>Ask Deloa about a deal</h2><p>Send a deal message to translate it and extract proposed terms for review.</p>
-          <form id="ask-form">
-            <label class="sr" for="ask-deal">Living Deal</label><select id="ask-deal" required></select>
-            <label class="sr" for="ask-text">Deal message</label><textarea id="ask-text" placeholder="Write a message about the order…" rows="2" maxlength="4000" required></textarea>
-            <div class="ask-footer"><p id="ask-status" role="status"></p><button type="submit" class="primary">Send message</button></div>
-          </form>
-        </div>
-      </section>
-      <section id="dash-enquiries" data-dashboard-panel="enquiries" hidden>
-        <header class="dashboard-heading"><h1 tabindex="-1">Enquiries</h1><p id="inbox-intro"></p></header><div id="enquiry-inbox" class="product-card"></div>
-      </section>
-      <section id="dash-payments" data-dashboard-panel="payments" hidden>
-        <header class="dashboard-heading"><h1 tabindex="-1">Payments</h1><p>Deposits and payment status from your Living Deals. <span class="chip test">Stripe test mode</span></p></header><div id="payment-list" class="product-card"></div>
-      </section>
-      <section id="dash-settings" data-dashboard-panel="settings" hidden>
-        <header class="dashboard-heading"><h1 tabindex="-1">Settings</h1><p>Manage your business profile and exporter plan.</p></header>
-        <section class="product-card"><h2>Account</h2><p id="who" class="account-name"></p><button type="button" class="quiet" id="profile-open" hidden></button></section>
-        <div class="system product-card"><div id="plan" class="plan" hidden></div><div id="wa"></div><ul id="caps" class="caps"></ul></div>
-      </section>
-      <section id="dash-deals" data-dashboard-panel="deals" hidden>
-        <header class="dashboard-heading"><h1 tabindex="-1">Living Deals</h1><p>Review the terms, approvals and deposit for each order.</p></header>
-        <p class="product-empty" id="deal-empty">No Living Deals yet. An enquiry appears here when the buyer opens a deal.</p>
-        <section id="deal-enquiry-source" class="product-card" hidden></section>
-    <div id="companion" class="companion">
-      <span class="agent-face" data-state="idle" aria-hidden="true" id="mascot"></span>
-      <div class="say">
-        <h1 id="hello" class="title" hidden></h1>
-        <p class="label">deloa. <span id="verified" class="chip ok" hidden></span></p>
-        <p id="notice" class="line" role="status" aria-live="polite"></p>
-      </div>
-      <div id="newdeal" class="companion-actions"></div>
-    </div>
-
-    <nav id="orders" class="orders" hidden></nav>
-
-    <section id="deal" class="deal" hidden data-pane="talk">
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tab-talk" data-pane="talk" data-i18n="tabTalk"></button>
-        <button type="button" role="tab" id="tab-deal" data-pane="deal"><span data-i18n="tabDeal"></span> <span id="tabstate" class="tabstate"></span></button>
-      </div>
-
-      <div class="thread" id="pane-talk">
-        <div id="messages" class="messages"></div>
-        <form id="composer" class="composer">
-          <textarea id="message" rows="2" maxlength="4000" required data-i18n-placeholder="placeholder"></textarea>
-          <div class="composer-row">
-            <button type="button" id="record" class="quiet mic"></button>
-            <label class="quiet filebtn"><span data-i18n="upload"></span><input id="audio" type="file" accept="audio/*" class="sr"></label>
-            <button class="primary" id="send" data-i18n="send"></button>
+        <div class="auth-field">
+          <label for="auth-password" data-i18n="password"></label>
+          <div class="auth-password">
+            <input id="auth-password" name="password" type="password" maxlength="128" autocomplete="current-password" autocapitalize="none" spellcheck="false" enterkeyhint="go" required>
+            <button type="button" id="auth-password-visibility" aria-controls="auth-password">
+              <svg class="show-password-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+              <svg class="hide-password-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M3 3l18 18M9.7 6.3A11.1 11.1 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-2.4 2.8M6 8.2A17.3 17.3 0 0 0 2 12s3.6 6 10 6a11.4 11.4 0 0 0 4.8-1.1M10.2 10.2a2.5 2.5 0 0 0 3.6 3.6"/></svg>
+            </button>
           </div>
-        </form>
-        <p id="lockednote" class="muted" hidden></p>
-      </div>
-
-      <article class="sheet" id="pane-deal">
-        <div class="sheet-head">
-          <div><h2 class="sheet-title" data-i18n="dealTitle"></h2><p id="quoteno" class="mono"></p></div>
-          <span id="version" class="versionchip"></span>
+          <small id="auth-password-hint" data-i18n="passwordHint" hidden></small>
         </div>
-        <ol id="rail" class="rail"></ol>
-        <dl id="terms" class="terms"></dl>
-        <div id="quote" class="quote"></div>
-        <p id="resetnote" class="resetnote" hidden></p>
-        <div id="seals" class="seals"></div>
-        <div id="status" class="status"></div>
-        <div id="actions" class="actions"></div>
-        <p id="deal-alert" role="alert"></p>
-        <details id="editor" class="editor"><summary id="editorsum"></summary><form id="termsform"></form></details>
-        <p class="fine" data-i18n="estimate"></p>
-      </article>
-    </section>
+        <p id="autherror" class="formerror" role="alert"></p>
+        <p id="auth-publish-note" class="auth-publish-note" data-i18n="authPublishNote" hidden></p>
+        <button type="submit" class="primary large" id="auth-submit"></button>
+      </form>
+      <p class="auth-alternate"><span id="auth-alternate-prompt"></span> <button type="button" id="toggle" class="link"></button></p>
+    </div>
+  </section>
 
-    <div id="newdeal2" class="newdeal-alt"></div>
-      </section>
+  <dialog id="profile-publication" aria-labelledby="publication-title" aria-describedby="publication-description">
+    <form method="dialog">
+      <h2 id="publication-title" data-i18n="publicationTitle"></h2>
+      <p id="publication-description" data-i18n="publicationDescription"></p>
+      <div class="publication-actions">
+        <button class="quiet" value="cancel" data-i18n="publicationCancel"></button>
+        <button class="primary" value="publish" data-i18n="publicationSave"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <section id="workspace" data-bs-theme="light" hidden>
+    <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="tabler-archive" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <path d="M10 12l4 0" /></symbol>
+<symbol id="tabler-arrow-right" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 12l14 0" />
+  <path d="M13 18l6 -6" />
+  <path d="M13 6l6 6" /></symbol>
+<symbol id="tabler-chevron-right" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M9 6l6 6l-6 6" /></symbol>
+<symbol id="tabler-circle-check" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" /></symbol>
+<symbol id="tabler-clock" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+  <path d="M12 7v5l3 3" /></symbol>
+<symbol id="tabler-coins" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3" />
+  <path d="M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4" />
+  <path d="M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598" />
+  <path d="M3 6v10c0 .888 .772 1.45 2 2" />
+  <path d="M3 11c0 .888 .772 1.45 2 2" /></symbol>
+<symbol id="tabler-copy" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+  <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></symbol>
+<symbol id="tabler-credit-card" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8" />
+  <path d="M3 10l18 0" />
+  <path d="M7 15l.01 0" />
+  <path d="M11 15l2 0" /></symbol>
+<symbol id="tabler-edit" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
+  <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415" />
+  <path d="M16 5l3 3" /></symbol>
+<symbol id="tabler-external-link" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" />
+  <path d="M11 13l9 -9" />
+  <path d="M15 4h5v5" /></symbol>
+<symbol id="tabler-file-description" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" />
+  <path d="M9 17h6" />
+  <path d="M9 13h6" /></symbol>
+<symbol id="tabler-file-invoice" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" />
+  <path d="M9 7l1 0" />
+  <path d="M9 13l6 0" />
+  <path d="M13 17l2 0" /></symbol>
+<symbol id="tabler-inbox" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12" />
+  <path d="M4 13h3l3 3h4l3 -3h3" /></symbol>
+<symbol id="tabler-layout-dashboard" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" />
+  <path d="M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" />
+  <path d="M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" />
+  <path d="M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" /></symbol>
+<symbol id="tabler-link" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M9 15l6 -6" />
+  <path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" />
+  <path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463" /></symbol>
+<symbol id="tabler-logout" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" />
+  <path d="M9 12h12l-3 -3" />
+  <path d="M18 15l3 -3" /></symbol>
+<symbol id="tabler-mail" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" />
+  <path d="M3 7l9 6l9 -6" /></symbol>
+<symbol id="tabler-message-circle" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1" /></symbol>
+<symbol id="tabler-microphone" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5" />
+  <path d="M5 10a7 7 0 0 0 14 0" />
+  <path d="M8 21l8 0" />
+  <path d="M12 17l0 4" /></symbol>
+<symbol id="tabler-microphone-off" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 3l18 18" />
+  <path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1 -.13 .874m-2 2a3 3 0 0 1 -3.87 -2.872v-1" />
+  <path d="M5 10a7 7 0 0 0 10.846 5.85m2 -2a6.967 6.967 0 0 0 1.152 -3.85" />
+  <path d="M8 21l8 0" />
+  <path d="M12 17l0 4" /></symbol>
+<symbol id="tabler-send" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M10 14l11 -11" />
+  <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></symbol>
+<symbol id="tabler-settings" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065" />
+  <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></symbol>
+<symbol id="tabler-share" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+  <path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+  <path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+  <path d="M8.7 10.7l6.6 -3.4" />
+  <path d="M8.7 13.3l6.6 3.4" /></symbol>
+</svg>
+    <div class="page">
+      <aside class="navbar navbar-vertical navbar-expand-lg d-print-none">
+        <div class="container-fluid">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#dashboard-sidebar-menu" aria-controls="dashboard-sidebar-menu" aria-expanded="false" aria-label="Toggle workspace navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="navbar-brand navbar-brand-autodark">
+            <button type="button" class="btn btn-link agent-word" data-go-section="overview" aria-label="Deloa overview">deloa.</button>
+          </div>
+          <div class="navbar-side"><span class="badge bg-warning-lt text-warning-emphasis" data-i18n="sandbox"></span></div>
+          <div class="collapse navbar-collapse" id="dashboard-sidebar-menu">
+            <nav aria-label="Workspace">
+              <ul id="dashboard-nav" class="navbar-nav">
+                <li class="nav-item"><button class="nav-link w-100 text-start" type="button" data-section="overview"><span class="nav-link-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-layout-dashboard"/></svg></span><span class="nav-link-title">Overview</span></button></li>
+                <li class="nav-item"><button class="nav-link w-100 text-start" type="button" data-section="ask"><span class="nav-link-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-message-circle"/></svg></span><span class="nav-link-title">Ask Deloa</span></button></li>
+                <li class="nav-item"><button class="nav-link w-100 text-start" type="button" data-section="enquiries"><span class="nav-link-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-inbox"/></svg></span><span class="nav-link-title">Enquiries</span></button></li>
+                <li class="nav-item"><button class="nav-link w-100 text-start" type="button" data-section="deals"><span class="nav-link-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-file-invoice"/></svg></span><span class="nav-link-title">Living Deals</span></button></li>
+                <li class="nav-item"><button class="nav-link w-100 text-start" type="button" data-section="payments"><span class="nav-link-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-credit-card"/></svg></span><span class="nav-link-title">Payments</span></button></li>
+                <li class="nav-item"><button class="nav-link w-100 text-start" type="button" data-section="settings"><span class="nav-link-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-settings"/></svg></span><span class="nav-link-title">Settings</span></button></li>
+              </ul>
+            </nav>
+            <div class="navbar-footer">
+              <ul class="navbar-nav"><li class="nav-item dropdown dropup">
+                <button class="nav-link d-flex align-items-center gap-2 w-100" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Open account menu">
+                  <span class="avatar avatar-sm bg-primary-lt text-primary" id="dashboard-initials" aria-hidden="true"></span>
+                  <span class="nav-link-title text-start"><span id="dashboard-user" class="d-block text-truncate"></span><small class="d-block text-secondary" id="dashboard-role"></small></span>
+                </button>
+                <div class="dropdown-menu">
+                  <button type="button" class="dropdown-item" data-go-section="settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-settings"/></svg> Settings</button>
+                  <button type="button" class="dropdown-item" id="logout"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-logout"/></svg> <span data-i18n="signout"></span></button>
+                </div>
+              </li></ul>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="page-wrapper flex-column flex-fill">
+        <div class="container-xl d-print-none"><div id="dashboard-feedback" role="status" class="alert alert-danger mt-3"></div></div>
+
+        <section id="dash-overview" data-dashboard-panel="overview">
+          <header class="page-header d-print-none"><div class="container-xl"><div class="row g-2 align-items-center">
+            <div class="col"><div class="page-pretitle">Overview</div><h1 class="page-title" id="dashboard-greeting" tabindex="-1"></h1><div id="dashboard-intro" class="text-secondary mt-1"></div></div>
+            <div class="col-sm-auto ms-auto"><div class="btn-list">
+              <button type="button" class="btn" data-go-section="ask"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-message-circle"/></svg> Ask Deloa</button>
+              <button type="button" class="btn btn-primary" data-go-section="enquiries"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-inbox"/></svg> View enquiries</button>
+            </div></div>
+          </div></div></header>
+          <div class="page-body"><div class="container-xl">
+            <div class="row row-deck row-cards" aria-label="Business overview">
+              <div class="col-12" id="overview-metrics-wrap"><div class="row row-deck row-cards w-100" id="overview-metrics" aria-label="Business metrics"></div></div>
+              <section class="col-12 col-xl-8"><div class="card">
+                <div class="card-header"><h2 class="card-title">Recent enquiries</h2><div class="card-actions"><button type="button" class="btn btn-sm" data-go-section="enquiries">View inbox <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-arrow-right"/></svg></button></div></div>
+                <div id="dashboard-recent"></div>
+              </div></section>
+              <section class="col-12 col-xl-4" id="business-link-card"><div class="card">
+                <div class="card-header"><h2 class="card-title">Business link</h2></div>
+                <div class="card-body"><p class="text-secondary">Share your public profile to receive buyer enquiries.</p><div id="business-link-content"></div><p class="text-secondary mb-0 mt-2" id="business-link-feedback" role="status"></p></div>
+              </div></section>
+              <section class="col-12 col-xl-8"><div class="card">
+                <div class="card-header"><h2 class="card-title">Recent transactions</h2><div class="card-actions"><button type="button" class="btn btn-sm" data-go-section="payments">View payments <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-arrow-right"/></svg></button></div></div>
+                <div id="dashboard-payments"></div>
+              </div></section>
+              <section class="col-12 col-xl-4"><div class="card"><div class="card-header"><h2 class="card-title">Pending approvals</h2></div><div id="dashboard-approvals" class="list-group list-group-flush"></div></div></section>
+            </div>
+          </div></div>
+        </section>
+
+        <section id="dash-ask" data-dashboard-panel="ask" hidden>
+          <header class="page-header"><div class="container-xl"><h1 class="page-title" tabindex="-1">Ask Deloa</h1><div class="text-secondary mt-1">Translate deal messages and review proposed terms.</div></div></header>
+          <div class="page-body"><div class="container-xl">
+            <div class="card flex-fill" id="ask-card"><div class="row g-0 flex-fill">
+              <div class="col-12 col-lg-4 col-xl-3 dash-chat-sidebar d-flex flex-column">
+                <div class="card-header"><div class="w-100">
+                  <label class="form-label" for="ask-deal">Living Deal</label>
+                  <select class="form-select" id="ask-deal"></select>
+                </div></div>
+                <div class="card-body p-0 scrollable flex-fill d-none d-lg-block">
+                  <div class="nav flex-column nav-pills" id="ask-deal-list"></div>
+                </div>
+              </div>
+              <div class="col-12 col-lg-8 col-xl-9 d-flex flex-column">
+                <div class="card-header gap-2"><span class="avatar avatar-sm agent-face" id="dashboard-face" data-state="idle" aria-hidden="true"></span>
+                  <div class="flex-fill"><h2 class="card-title mb-0" id="ask-thread-title">Conversation</h2><div class="text-secondary small" id="ask-thread-meta"></div></div>
+                  <button type="button" class="btn btn-sm" id="ask-open-deal" hidden>Open deal <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-arrow-right"/></svg></button>
+                </div>
+                <div class="card-body scrollable" id="ask-transcript"><div class="chat"><div class="chat-bubbles" id="ask-messages" role="log" aria-label="Deal conversation"></div></div></div>
+                <form id="ask-form" class="card-footer">
+                  <label class="visually-hidden" for="ask-text">Deal message</label>
+                  <div class="input-group">
+                    <button type="button" id="ask-record" class="btn btn-icon" aria-label="Record a voice message" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-microphone"/></svg></button>
+                    <textarea class="form-control" id="ask-text" placeholder="Write a message about the order…" rows="1" maxlength="4000" required></textarea>
+                    <button type="submit" id="ask-send" class="btn btn-primary" aria-label="Send message"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-send"/></svg> <span class="d-none d-sm-inline">Send</span></button>
+                  </div>
+                  <p class="text-secondary small mt-2 mb-0" id="ask-status" role="status"></p>
+                </form>
+              </div>
+            </div></div>
+          </div></div>
+        </section>
+
+        <section id="dash-enquiries" data-dashboard-panel="enquiries" hidden>
+          <header class="page-header"><div class="container-xl"><h1 class="page-title" tabindex="-1">Enquiries</h1><div class="text-secondary mt-1" id="inbox-intro"></div></div></header>
+          <div class="page-body"><div class="container-xl"><div class="row row-cards">
+            <div class="col-12"><section class="card"><div class="card-header"><h2 class="card-title">Inbox</h2></div><div id="enquiry-inbox"></div></section></div>
+            <div class="col-12" id="enquiry-detail" hidden></div>
+          </div></div></div>
+        </section>
+
+        <section id="dash-deals" data-dashboard-panel="deals" hidden>
+          <header class="page-header d-print-none"><div class="container-xl"><div class="row g-2 align-items-center">
+            <div class="col"><h1 class="page-title" tabindex="-1">Living Deals</h1><div class="text-secondary mt-1">Commercial terms, approvals and deposits.</div></div>
+            <div class="col-auto ms-auto" id="newdeal"></div>
+          </div></div></header>
+          <div class="page-body"><div class="container-xl"><div class="row row-cards">
+            <div class="col-12" id="deal-empty"><div class="card"><div class="empty">
+              <div class="empty-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-file-invoice"/></svg></div><p class="empty-title">No Living Deals yet</p>
+              <p class="empty-subtitle text-secondary">Converted enquiries appear here as Living Deals.</p><div class="empty-action" id="newdeal2"></div>
+            </div></div></div>
+            <div class="col-12 col-lg-4 col-xl-3 d-print-none" id="deal-list-column" hidden>
+              <div class="card"><div class="card-header"><h2 class="card-title">All deals</h2></div><nav class="list-group list-group-flush" id="orders" hidden></nav></div>
+            </div>
+            <div class="col-12 col-lg-8 col-xl-9 dash-deal-column">
+              <div id="companion" class="d-print-none" hidden>
+                <span id="mascot" data-state="idle" hidden></span>
+                <p id="notice" class="text-secondary" role="status" aria-live="polite"></p>
+              </div>
+              <section id="deal-enquiry-source" class="card card-body mb-3 d-print-none" hidden></section>
+              <section id="deal" hidden data-pane="talk">
+                <div class="card">
+                  <div class="card-header d-print-none">
+                    <div class="tabs nav nav-tabs card-header-tabs" role="tablist" aria-label="Deal details">
+                      <button type="button" role="tab" class="nav-link" id="tab-talk" aria-controls="pane-talk" data-pane="talk" data-i18n="tabTalk"></button>
+                      <button type="button" role="tab" class="nav-link" id="tab-deal" aria-controls="pane-deal" data-pane="deal"><span data-i18n="tabDeal"></span> <span id="tabstate" class="badge bg-primary-lt"></span></button>
+                    </div>
+                  </div>
+                  <div id="pane-talk" class="d-print-none" role="tabpanel" aria-labelledby="tab-talk">
+                    <div class="card-body"><div class="chat"><div id="messages" class="chat-bubbles"></div></div><p id="lockednote" class="text-secondary mb-0" hidden></p></div>
+                    <form id="composer" class="card-footer">
+                      <label class="visually-hidden" for="message">Deal message</label>
+                      <textarea class="form-control" id="message" rows="2" maxlength="4000" required data-i18n-placeholder="placeholder"></textarea>
+                      <div class="btn-list mt-2">
+                        <button type="button" id="record" class="btn"></button>
+                        <label class="btn"><span data-i18n="upload"></span><input id="audio" type="file" accept="audio/*" class="sr"></label>
+                        <button class="btn btn-primary ms-auto" id="send" data-i18n="send"></button>
+                      </div>
+                    </form>
+                  </div>
+
+                  <article id="pane-deal" class="card-body" role="tabpanel" aria-labelledby="tab-deal">
+                    <div class="row">
+                      <div class="col-6"><p class="h3 mb-1">Seller</p><div id="deal-seller" class="text-secondary"></div></div>
+                      <div class="col-6 text-end"><p class="h3 mb-1">Buyer</p><div id="deal-buyer" class="text-secondary"></div></div>
+                      <div class="col-12 d-flex flex-wrap align-items-center gap-2 mt-4 mb-2">
+                        <h2 class="h1 mb-0" data-i18n="dealTitle"></h2><span id="version" class="badge bg-primary-lt"></span>
+                        <p id="quoteno" class="text-secondary ms-auto mb-0"></p>
+                      </div>
+                    </div>
+                    <ol id="rail" class="steps steps-counter my-4 d-print-none"></ol>
+                    <div class="table-responsive"><table class="table table-transparent table-vcenter"><caption class="visually-hidden">Commercial terms</caption><tbody id="terms"></tbody></table></div>
+                    <div class="table-responsive"><table id="quote-table" class="table table-transparent table-vcenter"><caption class="visually-hidden">Quotation</caption><tbody id="quote"></tbody></table></div>
+                    <p id="resetnote" class="alert alert-warning" hidden></p>
+                    <div id="seals" class="row row-cards mb-3"></div>
+                    <div id="status"></div>
+                    <p id="deal-alert" class="alert alert-danger" role="alert"></p>
+                    <div id="actions" class="btn-list d-print-none"></div>
+                    <details id="editor" class="mt-3 border rounded p-3 d-print-none"><summary id="editorsum" class="fw-semibold"></summary><form id="termsform" class="mt-3"></form></details>
+                    <details id="deal-history" class="mt-3 border rounded p-3 d-print-none" hidden><summary class="fw-semibold">Quotation revisions</summary><div id="deal-history-content" class="mt-3"></div></details>
+                    <p class="text-secondary small mt-3 mb-0" data-i18n="estimate"></p>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </div></div></div>
+        </section>
+
+        <section id="dash-payments" data-dashboard-panel="payments" hidden>
+          <header class="page-header"><div class="container-xl"><div class="row g-2 align-items-center">
+            <div class="col"><h1 class="page-title" tabindex="-1">Payments</h1><div class="text-secondary mt-1">Stripe-verified deposits and pending checkouts.</div></div>
+            <div class="col-auto ms-auto"><span class="badge bg-warning-lt text-warning-emphasis">Stripe Sandbox</span></div>
+          </div></div></header>
+          <div class="page-body"><div class="container-xl"><div class="row row-cards">
+            <div class="col-12"><section class="card"><div class="card-header"><h2 class="card-title">Transactions</h2></div><div id="payment-list"></div></section></div>
+            <div class="col-12"><section class="card"><div class="card-header"><h2 class="card-title">Awaiting payment</h2></div><div id="pending-payment-list"></div></section></div>
+          </div></div></div>
+        </section>
+
+        <section id="dash-settings" data-dashboard-panel="settings" hidden>
+          <header class="page-header"><div class="container-xl"><h1 class="page-title" tabindex="-1">Settings</h1></div></header>
+          <div class="page-body"><div class="container-xl"><div class="card"><div class="row g-0">
+            <div class="col-12 col-md-3 dash-settings-nav"><div class="card-body">
+              <h2 class="subheader">Workspace settings</h2>
+              <nav class="list-group list-group-transparent" aria-label="Workspace settings">
+                <button class="list-group-item list-group-item-action active" type="button" aria-current="page" data-settings-tab="account">My account</button>
+                <button class="list-group-item list-group-item-action" type="button" id="billing-tab" data-settings-tab="billing">Plan and billing</button>
+              </nav>
+            </div></div>
+            <section class="col-12 col-md-9 d-flex flex-column" id="settings-account"><div class="card-body">
+              <h2 class="mb-4">My account</h2>
+              <div class="row align-items-center mb-4"><div class="col-auto"><span class="avatar avatar-lg bg-primary-lt text-primary" id="settings-initials" aria-hidden="true"></span></div><div class="col"><div class="fw-semibold" id="who"></div><div class="text-secondary" id="settings-email"></div></div></div>
+              <section id="settings-profile">
+                <h3 class="card-title">Business profile</h3>
+                <div class="row g-3">
+                  <div class="col-md"><label class="form-label" for="settings-business">Business name</label><input class="form-control" id="settings-business" readonly></div>
+                  <div class="col-md"><label class="form-label" for="settings-location">Location</label><input class="form-control" id="settings-location" readonly></div>
+                </div>
+              </section>
+              <h3 class="card-title mt-4">Account preferences</h3>
+              <label class="form-label" for="settings-language">Account language</label>
+              <input class="form-control w-auto mw-100" id="settings-language" readonly aria-describedby="settings-language-help">
+              <div id="settings-language-help" class="form-hint">Set when you create your account.</div>
+              <div id="wa"></div><ul id="caps" class="list-unstyled text-secondary mt-4 mb-0"></ul>
+            </div><div class="card-footer"><button type="button" class="btn btn-primary" id="profile-open" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#tabler-edit"/></svg> <span id="profile-open-label"></span></button></div></section>
+            <section class="col-12 col-md-9" id="settings-billing" hidden><div class="card-body">
+              <div class="row align-items-center mb-4"><h2 class="col mb-0">Plan and billing</h2><div class="col-auto"><span class="badge bg-warning-lt text-warning-emphasis">Stripe Sandbox</span></div></div>
+              <div id="plan" hidden></div>
+            </div></section>
+          </div></div></div></div>
+        </section>
+      </div>
     </div>
   </section>
 </main>

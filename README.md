@@ -13,11 +13,12 @@ Cross-Border track · Stripe × The Product Folks hackathon · December 2026
 | Capability | Status |
 |---|---|
 | Buyer and seller accounts, roles, English / French / Tamil interface | Working |
-| Living agreement: versioned terms, server-calculated totals in integer cents, approvals tied to one version | Working, 41 automated tests |
+| Living agreement: versioned terms, server-calculated totals in integer cents, approvals tied to one version | Working, 43 automated tests |
 | Manufacturer business profile and shareable enquiry link (`/s/<slug>`); enquiries convert into a living agreement | Backend working and tested; the screens are in progress |
 | Dashboard metrics from stored enquiries, orders and Stripe-verified payments | Backend working and tested |
 | Payment reminders (once a day, three per order) | Recorded in the app. WhatsApp delivery is not connected |
-| Market intelligence, export market recommendations, marketplace listing preparation | Not built. No buyer scraping and no marketplace publishing |
+| Market intelligence, export market recommendations, marketplace publishing | Not built. No buyer scraping and no marketplace publishing |
+| Listing assistant: Gemini drafts a product title, description, enquiry copy with the business link and channel suggestions from the saved profile, for manual publishing | Backend verified with real Gemini calls (English and French). Drafts stating a price or an unlisted certification are refused. No screen yet; nothing is published automatically |
 | Deposit through Stripe hosted Checkout (test mode) | Verified against the real Stripe sandbox |
 | Payment confirmation by signed webhook and by server-side retrieval | Verified against the real Stripe sandbox |
 | Declined card, cancelled Checkout, duplicate webhook events | Verified against the real Stripe sandbox |
@@ -35,7 +36,7 @@ Requires Node.js 22.13 or later. There is nothing to install: no dependencies, n
 
 ```sh
 cp .env.example .env     # then fill in the keys below
-npm test                 # 41 tests, no network or keys needed
+npm test                 # 43 tests, no network or keys needed
 npm start                # http://localhost:3000
 ```
 
@@ -81,4 +82,4 @@ This is a hackathon prototype, not a production service. It supports one manufac
 
 ## Licence and credits
 
-Original code is released under the [MIT licence](LICENSE). Bundled third-party files keep their own licences: Motion (MIT, `public/vendor/MOTION-LICENSE.md`), Inter (SIL OFL, `public/fonts/OFL.txt`) and the onboarding portraits (Pexels licence, `public/agent/portraits/SOURCES.md`). AI features use the Google Gemini API; payments use Stripe. The Stripe wordmark is Stripe's trademark, used to state that payments are powered by Stripe. Deloa is an independent project and is not affiliated with or endorsed by Stripe, Google or OpenAI.
+Original code is released under the [MIT licence](LICENSE). Bundled third-party files keep their own licences: Motion (MIT, `public/vendor/MOTION-LICENSE.md`), Inter (SIL OFL, `public/fonts/OFL.txt`) the onboarding portraits (Pexels licence, `public/agent/portraits/SOURCES.md`), the marketing site adapted from the 8B Linea landing page template (MIT, `public/linea/LICENSE`; photo and font credits in `docs/LINEA_CREDITS.md`) and the Tabler dashboard styles and icons (MIT, `public/tabler/LICENSE` and `public/tabler/ICONS-LICENSE`). AI features use the Google Gemini API; payments use Stripe. The Stripe wordmark is Stripe's trademark, used to state that payments are powered by Stripe. Deloa is an independent project and is not affiliated with or endorsed by Stripe, Google or OpenAI.

@@ -12,7 +12,15 @@ const unique = Date.now();
 const sellerEmail = 'seller-' + unique + '@example.test';
 const buyerEmail = 'buyer-' + unique + '@example.test';
 const navigation = (page, name) => page.locator('#dashboard-nav').getByRole('button', { name, exact:true });
-const section = (page, name) => navigation(page, name).click();
+async function section(page, name) {
+  const menu = page.getByRole('button', {name:'Toggle workspace navigation'});
+  if (await menu.isVisible()) {
+    await page.locator('#dashboard-sidebar-menu:not(.collapsing)').waitFor({state:'attached'});
+    if (await menu.getAttribute('aria-expanded') !== 'true') await menu.click();
+    await page.locator('#dashboard-sidebar-menu.show').waitFor();
+  }
+  await navigation(page, name).click();
+}
 async function shot(page, name) {
   if (snapshots) {
     await page.waitForTimeout(360);
@@ -121,8 +129,8 @@ async function completeStripe(page, orderId) {
     await seller.waitForTimeout(560);
     await shot(seller,'04-profile-review');
     await seller.locator('#scene-continue').click();
-    assert.equal(await seller.locator('#auth-context').innerText(), company);
-    assert.ok(await seller.locator('#auth-name').isHidden());
+    assert.equal(await seller.locator('#authform input[name=name]').inputValue(), company);
+    assert.ok(await seller.locator('#authform input[name=name]').isHidden());
     await shot(seller,'05-manufacturer-sign-up');
     await seller.locator('[name=email]').filter({ visible:true }).fill(sellerEmail);
     await seller.locator('#authform [name=password]').fill(password);
@@ -139,6 +147,8 @@ async function completeStripe(page, orderId) {
     await seller.getByRole('button', {name:'Share',exact:true}).click();
     await shot(seller,'06-manufacturer-overview');
     await section(seller,'Settings');
+    await seller.locator('#billing-tab').click();
+    await seller.locator('#plan').waitFor();
     await shot(seller,'07-settings-billing');
     await section(seller,'Ask Deloa');
     await shot(seller,'08-ask-deloa-empty');
@@ -158,12 +168,13 @@ async function completeStripe(page, orderId) {
     await shot(buyer,'10-enquiry-sent');
     await buyer.reload();
     await buyer.locator('#claim-continue').waitFor();
+    await seller.locator('#enquiry-inbox').getByRole('button', {name:'View enquiry'}).click({timeout:20000});
     await seller.getByText(enquiry.message,{exact:true}).waitFor({ timeout:20000 });
     await shot(seller,'11-seller-inbox');
     await buyer.locator('#claim-continue').click();
-    assert.equal(await buyer.locator('#authform [name=role]:checked').inputValue(), 'buyer');
-    await buyer.locator('#authform [name=name]').fill(enquiry.name);
-    await buyer.locator('#authform [name=email]').fill(buyerEmail);
+    assert.equal(await buyer.locator('#authform [name=role]').inputValue(), 'buyer');
+    assert.equal(await buyer.locator('#authform [name=name]').inputValue(), enquiry.name);
+    assert.equal(await buyer.locator('#authform [name=email]').inputValue(), buyerEmail);
     await buyer.locator('#authform [name=password]').fill(password);
     await shot(buyer,'12-buyer-sign-up');
     await buyer.locator('#auth-submit').click();
@@ -176,39 +187,43 @@ async function completeStripe(page, orderId) {
     await buyer.getByRole('button', { name:'Use enquiry in composer' }).click();
     assert.equal(await buyer.locator('#message').inputValue(), enquiry.message);
     await shot(buyer,'13-buyer-living-deal');
-    await seller.locator('#enquiry-inbox').getByRole('button', {name:'Open Living Deal'}).click({timeout:20000});
+    await seller.locator('#enquiry-detail').getByRole('button', {name:'Open Living Deal'}).click({timeout:20000});
     await seller.locator('#tab-deal').click();
     for (const [name,value] of Object.entries({unitMinor:'10.00',shippingMinor:'20.00',depositPct:'30',leadDays:'14'})) {
       await seller.locator('#termsform [name=' + name + ']').fill(value);
     }
     await seller.locator('#termsform button').click();
-    await seller.locator('#actions button.primary').waitFor();
+    await seller.locator('#actions button.btn-primary').waitFor();
     await shot(seller,'14-deal-commercial-approval');
-    await seller.locator('#actions button.primary').click();
+    await seller.locator('#actions button.btn-primary').click();
     await buyer.locator('#tab-deal').click();
-    await buyer.locator('#actions button.primary').click();
+    await buyer.locator('#actions button.btn-primary').click();
     await buyer.waitForFunction(() => document.querySelector('#pane-deal').dataset.status === 'approved');
 
     // Exercise the real AI endpoint, whether it returns a proposal or a provider error.
     await section(seller,'Ask Deloa');
     await seller.locator('#ask-deal').selectOption(orderId);
     const phrase = 'The unit price is 10 EUR and shipping is 20 EUR.';
-    await seller.locator('#ask-text').fill(phrase);
-    await shot(seller,'15-ask-deloa');
-    const request = seller.waitForResponse(response => response.url().endsWith('/message'), {timeout:25000});
-    await seller.locator('#ask-form button[type=submit]').click();
-    const ai = await request;
-    if (!ai.ok()) {
-      await seller.waitForFunction(() => document.querySelector('#dashboard-face').dataset.state === 'attention');
-      assert.equal(await seller.locator('#ask-text').inputValue(), phrase);
+    if (account.ai) {
+      await seller.locator('#ask-text').fill(phrase);
+      await shot(seller,'15-ask-deloa');
+      const request = seller.waitForResponse(response => response.url().endsWith('/message'), {timeout:35000});
+      await seller.locator('#ask-form button[type=submit]').click();
+      const ai = await request;
+      if (!ai.ok()) {
+        await seller.waitForFunction(() => document.querySelector('#dashboard-face').dataset.state === 'attention');
+        assert.equal(await seller.locator('#ask-text').inputValue(), phrase);
+      } else {
+        await seller.locator('#ask-messages').getByText(phrase,{exact:true}).first().waitFor();
+      }
+      console.log('Order AI response HTTP', ai.status());
     } else {
-      await seller.locator('#messages').getByText(phrase,{exact:true}).first().waitFor();
+      assert.ok(await seller.locator('#ask-send').isDisabled());
+      assert.match(await seller.locator('#ask-status').innerText(), /AI is unavailable/);
     }
-    if (!ai.ok()) console.log((await ai.json()).error);
-    console.log('Order AI response HTTP', ai.status());
 
     await section(seller,'Payments');
-    await seller.locator('#payment-list').getByText('Cotton totes',{exact:true}).waitFor();
+    await seller.locator('#pending-payment-list').getByText('Cotton totes',{exact:true}).waitFor();
     await shot(seller,'16-payments-ready');
     await shot(buyer,'17-checkout-ready');
     assert.equal((await data(sellerContext,'metrics')).payments.verified,0);
@@ -222,13 +237,15 @@ async function completeStripe(page, orderId) {
       order = await data(buyerContext,'orders/' + orderId);
       assert.equal(order.status,'paid');
       assert.equal(order.payment.amount,order.quote.deposit);
-      await seller.locator('#payment-list').getByText(/paid.*€/i).waitFor();
+      await seller.locator('#payment-list').getByText('Verified', {exact:true}).waitFor();
+      await seller.locator('#payment-list').getByText(/€156/).waitFor();
       const final = await data(sellerContext,'metrics');
       assert.equal(final.payments.verified,1);
       assert.equal(final.payments.amountMinor,order.payment.amount);
       await shot(seller,'20-seller-verified-deposit');
       console.log('Stripe hosted sandbox Checkout and verified return passed.');
     }
+    await seller.getByRole('button', {name:'Open account menu'}).click();
     await seller.locator('#logout').click();
     await seller.locator('#market-signin').click();
     await shot(seller,'21-returning-sign-in');

@@ -7,6 +7,19 @@ const { tmpdir } = require('node:os');
 const { spawn } = require('node:child_process');
 const { once } = require('node:events');
 
+async function openNav(page) {
+  const menu = page.getByRole('button', {name:'Toggle workspace navigation'});
+  if (await menu.isVisible()) {
+    await page.locator('#dashboard-sidebar-menu:not(.collapsing)').waitFor({state:'attached'});
+    if (await menu.getAttribute('aria-expanded') !== 'true') await menu.click();
+    await page.locator('#dashboard-sidebar-menu.show').waitFor();
+  }
+}
+async function selectSection(page, name) {
+  await openNav(page);
+  await page.locator('#dashboard-nav [data-section=' + name + ']').click();
+}
+
 (async () => {
   const dir = await fs.mkdtemp(path.join(tmpdir(), 'deloa-agent-'));
   const probe = http.createServer();
@@ -76,7 +89,7 @@ const { once } = require('node:events');
     assert.equal(await p.locator('#scene-continue').innerText(),'Get started');
     await p.locator('#scene-continue').click();
     assert.equal(await p.locator('#authform input[name=name]').inputValue(),'Loom Studio');
-    assert.equal(await p.locator('#authform input[name=role]:checked').inputValue(),'seller');
+    assert.equal(await p.locator('#authform input[name=role]').inputValue(),'seller');
     const unique = Date.now(), pw='local-test-passphrase';
     await p.locator('#authform input[name=email]').fill('loom'+unique+'@example.test');
     await p.locator('#authform input[name=password]').fill(pw); await p.locator('#authform button.primary').click();
@@ -88,13 +101,13 @@ const { once } = require('node:events');
       assert.equal(profile.country, 'India');
       assert.deepEqual(profile.products, ['Handwoven linen']);
     }
-    await p.locator('#dashboard-nav [data-section=settings]').click();
+    await selectSection(p, 'settings');
     await p.locator('#profile-open').click();
     await p.waitForTimeout(2700);
     assert.match(await p.locator('#profile-review').innerText(),/Handwoven linen/);
     await p.locator('#scene-continue').click();
     await p.locator('#workspace').waitFor();
-    await p.reload(); await p.locator('#dashboard-nav [data-section=settings]').click();
+    await p.reload(); await selectSection(p, 'settings');
     await p.locator('#profile-open').click();
     assert.match(await p.locator('#profile-review').innerText(), /Handwoven linen/);
     await p.locator('#scene-continue').click();
@@ -108,7 +121,7 @@ const { once } = require('node:events');
     });
     assert.equal(accountResponse.status(),201);
     await b.goto(url);
-    await b.locator('#dashboard-nav [data-section=deals]').click();
+    await selectSection(b, 'deals');
     await b.locator('#newdeal button').click(); await b.locator('#composer').waitFor();
     await b.locator('#record').click();
     await b.waitForFunction(() => document.querySelector('#mascot').dataset.state === 'listening');
@@ -131,7 +144,7 @@ const { once } = require('node:events');
     } finally { release(); }
     await b.waitForFunction(()=>document.querySelector('#mascot').dataset.state==='attention');
     assert.match(await b.locator('#notice').innerText(),/AI|configured|unavailable/i);
-    assert.equal(await b.locator('#messages .msg').count(),0);
+    assert.equal(await b.locator('#messages .chat-bubble').count(),0);
     assert.equal(await b.locator('#message').inputValue(),'I would like 20 tablecloths.');
     await b.locator('#tab-deal').click(); await b.locator('#pane-deal').waitFor();
     await b.waitForTimeout(500);
@@ -144,7 +157,7 @@ const { once } = require('node:events');
     await b.locator('#termsform [name=quantity]').fill('20');
     await b.selectOption('#termsform [name=destination]', 'France');
     await b.locator('#termsform button').click();
-    await p.locator('#dashboard-nav [data-section=deals]').click();
+    await selectSection(p, 'deals');
     await p.locator('#tab-deal').waitFor();
     await p.locator('#tab-deal').click();
     await p.locator('#termsform [name=unitMinor]').fill('12');
@@ -153,14 +166,16 @@ const { once } = require('node:events');
     await p.locator('#termsform [name=leadDays]').fill('15');
     await p.locator('#termsform button').click();
     await p.waitForFunction(() => document.querySelector('#mascot').dataset.state === 'reviewing');
-    await p.locator('#actions button.primary').click();
+    await p.locator('#actions button.btn-primary').click();
     await p.waitForFunction(() => document.querySelector('#mascot').dataset.state === 'idle');
-    await b.locator('#actions button.primary').click();
+    await b.locator('#actions button.btn-primary').click();
     for (const page of [p, b]) {
       await page.waitForFunction(() => document.querySelector('#mascot').dataset.state === 'agreed');
       assert.equal(await page.locator('#pane-deal').getAttribute('data-status'), 'approved');
-      assert.equal(await page.locator('#status .stamp').count(), 0);
+      assert.equal(await page.locator('#status [data-receipt=verified]').count(), 0);
     }
+    await openNav(p);
+    await p.getByRole('button', {name:'Open account menu'}).click();
     await p.locator('#logout').click(); await p.locator('[data-onboard]').first().click();
     const cq = await p.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,frame:getComputedStyle(document.querySelector('.statusbar')).display}));
     assert.equal(cq.frame,'none');assert.equal(cq.width,cq.viewport);

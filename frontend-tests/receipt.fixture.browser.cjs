@@ -80,12 +80,15 @@ const stripe = createServer(async (request, response) => {
     await buyerPage.route(base+'/__local_checkout_fixture',route=>route.fulfill({status:200,body:'Local provider test only'}));
     await buyerPage.goto(base+'/?order='+order.id);
     await buyerPage.locator('#actions .pay').click();
+    console.log('Buyer requested Checkout for the approved quotation.');
     await buyerPage.waitForURL(base+'/__local_checkout_fixture');
     assert.equal(session.amount_total,15600);
+    console.log('Local fixture received the server-computed deposit.');
     // Even the return URL cannot make an open session paid.
     await buyerPage.goto(base+'/?order='+order.id+'&checkout=return');
     await buyerPage.waitForFunction(()=>document.querySelector('#pane-deal').dataset.status==='checkout_open');
-    assert.equal(await buyerPage.locator('#status .stamp').count(),0);
+    assert.equal(await buyerPage.locator('#status [data-receipt=verified]').count(),0);
+    assert.match(await buyerPage.locator('#rail [aria-current=step]').innerText(), /deposit pending/i);
     assert.equal((await (await seller.request.get(base+'/api/metrics')).json()).payments.verified,0);
 
     session={...session,status:'complete',payment_status:'paid',payment_intent:'pi_test_local_ui'};
@@ -96,10 +99,26 @@ const stripe = createServer(async (request, response) => {
       method:'POST',headers:{'content-type':'application/json','stripe-signature':'t='+timestamp+',v1='+signature},body:event
     });
     assert.equal(webhook.status,200);
-    await buyerPage.locator('#status .stamp').waitFor();
-    await sellerPage.locator('#payment-list').getByText(/paid.*156/i).waitFor();
+    console.log('The backend accepted the signed paid webhook.');
+    await buyerPage.locator('#status [data-receipt=verified]').waitFor();
+    await sellerPage.locator('#payment-list').getByText('Verified', {exact:true}).waitFor();
+    await sellerPage.locator('#payment-list').getByText(/€156/).waitFor();
+    await sellerPage.locator('#payment-list').getByRole('button',{name:'Open deal'}).waitFor();
+    assert.match(await sellerPage.locator('#dashboard-payments').textContent(), /Verified/);
     const metrics=await (await seller.request.get(base+'/api/metrics')).json();
     assert.deepEqual(metrics.payments,{verified:1,amountMinor:15600,currency:'eur'});
+    const snapshots = process.env.DELOA_SCREENSHOTS;
+    if (snapshots) {
+      await fs.mkdir(snapshots,{recursive:true});
+      await sellerPage.screenshot({path:path.join(snapshots,'verified-fixture-desktop-payments.png')});
+      const mobile = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,storageState:await seller.storageState()});
+      const mobilePage = await mobile.newPage();
+      await mobilePage.goto(base);
+      await mobilePage.getByRole('button',{name:'Toggle workspace navigation'}).click();
+      await mobilePage.locator('#dashboard-nav [data-section=payments]').click();
+      await mobilePage.locator('#payment-list').getByText('Verified',{exact:true}).waitFor();
+      await mobilePage.screenshot({path:path.join(snapshots,'verified-fixture-mobile-payments.png')});
+    }
     console.log('Signed local Stripe fixture: unpaid return stayed unpaid. Verified receipt and seller metrics appeared after the signed webhook.');
   } finally {
     if(browser) await browser.close();
@@ -107,6 +126,6 @@ const stripe = createServer(async (request, response) => {
       const closed=once(app,'exit');
       app.kill(); await closed;
     }
-    stripe.close(); await fs.rm(directory,{force:true,recursive:true});
+    stripe.closeAllConnections(); stripe.close(); await fs.rm(directory,{force:true,recursive:true});
   }
 })().catch(error=>{console.error(error.message);process.exitCode=1;});

@@ -7,7 +7,6 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
       hints: ['Let’s start with the name you use with buyers.', 'Tell me about your main products.', 'A city and country are enough.', 'Name a market, or say you’re still exploring.'],
       fields: ['Business', 'Products', 'Made in', 'Target markets'], placeholder: 'Type your answer…',
       back: 'Back', next: 'Continue', step: 'Business profile',
-      review: 'Your business profile',
       account: 'Get started', done: 'Save and continue', edit: 'Edit', empty: 'Add a reply to continue.'
     },
     fr: {
@@ -16,7 +15,6 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
       hints: ['Indiquez le nom que connaissent vos clients.', 'Parlez-moi de vos principaux produits.', 'La ville et le pays suffisent.', 'Citez un marché ou dites que vous explorez encore.'],
       fields: ['Entreprise', 'Produits', 'Fabrication', 'Marchés visés'], placeholder: 'Votre réponse…',
       back: 'Retour', next: 'Continuer', step: 'Profil de l’entreprise',
-      review: 'Votre entreprise',
       account: 'Commencer', done: 'Enregistrer et continuer', edit: 'Modifier', empty: 'Ajoutez une réponse pour continuer.'
     },
     ta: {
@@ -25,7 +23,6 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
       hints: ['வாடிக்கையாளர்களுக்குத் தெரிந்த பெயரைச் சொல்லுங்கள்.', 'உங்கள் முக்கிய தயாரிப்புகளைப் பற்றி சொல்லுங்கள்.', 'நகரம், நாடு போதும்.', 'ஒரு சந்தையைக் குறிப்பிடுங்கள் அல்லது இன்னும் தேடுகிறேன் என எழுதுங்கள்.'],
       fields: ['நிறுவனம்', 'தயாரிப்புகள்', 'உற்பத்தி இடம்', 'இலக்கு சந்தைகள்'], placeholder: 'உங்கள் பதில்…',
       back: 'பின்னால்', next: 'தொடரவும்', step: 'நிறுவன விவரம்',
-      review: 'உங்கள் நிறுவன விவரம்',
       account: 'தொடங்குங்கள்', done: 'சேமித்துத் தொடரவும்', edit: 'திருத்து', empty: 'தொடர ஒரு பதிலை உள்ளிடவும்.'
     }
   };
@@ -33,7 +30,6 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
     en: {
       suggestions: [[], ['Textiles & garments', 'Leather goods', 'Handicrafts', 'Food products', 'Engineering products', 'Other'], ['Tiruppur', 'Coimbatore', 'Chennai', 'Bengaluru', 'Other'], ['France', 'Germany', 'United Kingdom', 'United States', 'Help me decide']],
       photos: ['Manufacturers', 'Global buyers', 'Entrepreneurs'], intro: 'Your business.', headline: 'A world of opportunities.',
-      publish: 'Your business details can appear on your public enquiry page.',
       preferences: 'Market preferences are for planning. Orders currently support France.',
       short: 'Enter at least two characters for your business name.',
       mic: 'Start voice input', stop: 'Stop recording', cancel: 'Cancel',
@@ -49,7 +45,6 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
     fr: {
       suggestions: [[], ['Textile et habillement', 'Maroquinerie', 'Artisanat', 'Alimentation', 'Produits industriels', 'Autre'], ['Tiruppur', 'Coimbatore', 'Chennai', 'Bengaluru', 'Autre'], ['France', 'Allemagne', 'Royaume-Uni', 'États-Unis', 'Aidez-moi à choisir']],
       photos: ['Fabricants', 'Acheteurs internationaux', 'Entrepreneurs'], intro: 'Votre entreprise.', headline: 'Un monde de possibilités.',
-      publish: 'Les informations de votre entreprise peuvent apparaître sur votre page de demandes publique.',
       preferences: 'Ces marchés sont des préférences. Les commandes sont actuellement limitées à la France.',
       short: 'Saisissez au moins deux caractères pour le nom.',
       mic: 'Activer la saisie vocale', stop: 'Arrêter l’enregistrement', cancel: 'Annuler',
@@ -65,7 +60,6 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
     ta: {
       suggestions: [[], ['ஜவுளி மற்றும் ஆடைகள்', 'தோல் பொருட்கள்', 'கைவினைப் பொருட்கள்', 'உணவுப் பொருட்கள்', 'பொறியியல் பொருட்கள்', 'மற்றவை'], ['திருப்பூர்', 'கோயம்புத்தூர்', 'சென்னை', 'பெங்களூரு', 'மற்றவை'], ['பிரான்ஸ்', 'ஜெர்மனி', 'ஐக்கிய இராச்சியம்', 'அமெரிக்கா', 'தேர்வு செய்ய உதவுங்கள்']],
       photos: ['உற்பத்தியாளர்கள்', 'உலகளாவிய வாங்குபவர்கள்', 'தொழில்முனைவோர்'], intro: 'உங்கள் தொழில்.', headline: 'வாய்ப்புகள் நிறைந்த உலகம்.',
-      publish: 'உங்கள் நிறுவன விவரங்கள் பொதுக் கோரிக்கைப் பக்கத்தில் தோன்றலாம்.',
       preferences: 'இவை சந்தை விருப்பங்கள். தற்போது பிரான்சுக்கு மட்டுமே ஆர்டர் செய்யலாம்.',
       short: 'நிறுவனப் பெயருக்கு குறைந்தது இரண்டு எழுத்துகளை உள்ளிடவும்.',
       mic: 'குரல் உள்ளீட்டைத் தொடங்கவும்', stop: 'பதிவை நிறுத்தவும்', cancel: 'ரத்துசெய்',
@@ -88,7 +82,7 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
   const limits = [80, 320, 80, 320];
   const memory = new Map();
   let owner = '', draft = {}, index = 0, editing = false, phase = 'welcome';
-  let publishingAvailable = true, saving = false;
+  let saving = false;
   const strings = () => ({ ...copy[language()], ...details[language()] });
   const storageKey = () => 'deloa.profile.v1.' + (owner || 'guest');
   const voice = window.createProfileVoice({
@@ -131,7 +125,6 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
   function renderSummary(c) {
     get('review-intro').textContent = c.intro;
     get('review-headline').textContent = c.headline;
-    get('summary-title').textContent = c.review;
     const edit = get('profile-edit'), fields = get('profile-fields');
     edit.textContent = c.edit;
     edit.setAttribute('aria-expanded', 'false');
@@ -146,14 +139,13 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
     document.querySelectorAll('.portrait-label').forEach((label, i) => { label.textContent = c.photos[i]; });
     const summary = get('summary-answers');
     summary.replaceChildren();
-    const name = document.createElement('strong');
-    name.textContent = draft.business;
+    get('summary-business').textContent = draft.business;
     const description = document.createElement('p');
     description.textContent = [draft.products, draft.origin].filter(Boolean).join(' · ');
     const markets = document.createElement('p');
     markets.className = 'summary-markets';
     markets.textContent = draft.markets ? c.fields[3] + ': ' + draft.markets : '';
-    summary.append(name, description, markets);
+    summary.append(description, markets);
   }
   function render(next, focus = true) {
     voice.cancel();
@@ -170,13 +162,12 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
     progress.textContent = c.step + ' · ' + (index + 1) + ' / 4';
     get('welcome-brand').hidden = !welcome;
     get('profile-review').hidden = !review;
-    get('review-footer').hidden = !review;
-    get('profile-save-note').hidden = !review || !publishingAvailable;
-    get('profile-save-note').textContent = c.publish;
     get('profile-save-error').hidden = true;
     title.closest('.scene-center').hidden = review;
     form.hidden = !question;
     cta.hidden = question;
+    cta.classList.toggle('primary', review);
+    cta.classList.toggle('large', review);
     cta.textContent = welcome ? c.go : owner ? c.done : c.account;
     title.textContent = welcome ? c.welcome : c.prompts[index];
     get('scene-lead').textContent = welcome ? c.lead : index === 3 ? c.preferences : c.hints[index];
@@ -212,9 +203,8 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
       window.Motion.animate([title, get('scene-lead')], { opacity: [0, 1], y: [7, 0] }, { duration: .32, ease: 'easeOut' });
     }
   }
-  function start(id = '', name = '', saved = null, supported = true) {
+  function start(id = '', name = '', saved = null) {
     owner = id;
-    publishingAvailable = supported;
     draft = read();
     if (saved) {
       draft.business ||= saved.businessName;
@@ -258,15 +248,18 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
     fields.hidden = !fields.hidden;
     event.currentTarget.setAttribute('aria-expanded', String(!fields.hidden));
   };
-  async function finish() {
+  async function finish(disclosed = false) {
     if (saving) return;
     saving = true;
     cta.disabled = true;
     back.disabled = true;
     cta.textContent = strings().saving;
     get('profile-save-error').hidden = true;
-    try { await onSave(draft); onClose(); }
-    catch {
+    let cancelled = false;
+    try {
+      cancelled = await onSave(draft, disclosed) === false;
+      if (!cancelled) onClose();
+    } catch {
       const error = get('profile-save-error');
       error.hidden = false;
       error.textContent = strings().saveError;
@@ -275,6 +268,7 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
       cta.disabled = false;
       back.disabled = false;
       cta.textContent = strings().done;
+      if (cancelled) cta.focus({ preventScroll: true });
     }
   }
   cta.onclick = () => {
@@ -290,19 +284,18 @@ window.createDeloaProfile = function createDeloaProfile(language, onContinue, on
     else if (owner) { voice.cancel(); onClose(); } else render('welcome');
   };
   return {
-    welcome() { owner = ''; publishingAvailable = true; render('welcome', false); },
+    welcome() { owner = ''; render('welcome', false); },
     start,
-    attach(id, supported) {
+    attach(id) {
       if (owner || phase !== 'review') return false;
       const guestKey = storageKey();
       owner = id;
-      publishingAvailable = supported;
       save();
       memory.delete(guestKey);
       try { sessionStorage.removeItem(guestKey); } catch { /* Use visit memory. */ }
       return true;
     },
-    attachedReview() { render('review'); return finish(); },
+    attachedReview() { render('review'); return finish(true); },
     get label() { return strings().step; }
   };
 };
