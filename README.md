@@ -13,7 +13,7 @@ Cross-Border track · Stripe × The Product Folks hackathon · December 2026
 | Capability | Status |
 |---|---|
 | Buyer and seller accounts, roles, English / French / Tamil interface | Working |
-| Living agreement: versioned terms, server-calculated totals in integer cents, approvals tied to one version | Working, 39 automated tests |
+| Living agreement: versioned terms, server-calculated totals in integer cents, approvals tied to one version | Working, 41 automated tests |
 | Manufacturer business profile and shareable enquiry link (`/s/<slug>`); enquiries convert into a living agreement | Backend working and tested; the screens are in progress |
 | Dashboard metrics from stored enquiries, orders and Stripe-verified payments | Backend working and tested |
 | Payment reminders (once a day, three per order) | Recorded in the app. WhatsApp delivery is not connected |
@@ -22,8 +22,9 @@ Cross-Border track · Stripe × The Product Folks hackathon · December 2026
 | Payment confirmation by signed webhook and by server-side retrieval | Verified against the real Stripe sandbox |
 | Declined card, cancelled Checkout, duplicate webhook events | Verified against the real Stripe sandbox |
 | Exporter subscription (Deloa's own revenue) and its cancellation | Verified against the real Stripe sandbox |
-| Translation and term extraction (OpenAI Responses, structured output) | Implemented; verified only against local fixtures. Real calls are pending API credits |
-| Voice notes (browser recording, OpenAI transcription) | Recording and upload work; transcription not yet verified |
+| Translation and term extraction (Google Gemini, structured output checked on the server) | Verified with real Gemini calls: French ↔ Tamil, product, quantity, price terms, clarification questions |
+| Voice notes (browser recording, Gemini transcription) | Verified with real Gemini calls on synthetic French and English clips. Not yet tried with a live microphone or Tamil speech |
+| OpenAI as an alternative provider (`AI_PROVIDER=openai`) | Implemented; fixture tests only, never run for real |
 | WhatsApp Cloud API adapter | Code present, disabled, never connected. Do not treat as working |
 
 No real money can move: the server refuses any Stripe key that is not a test key. Evidence for each row is in [docs/TESTING.md](docs/TESTING.md).
@@ -34,13 +35,16 @@ Requires Node.js 22.13 or later. There is nothing to install: no dependencies, n
 
 ```sh
 cp .env.example .env     # then fill in the keys below
-npm test                 # 39 tests, no network or keys needed
+npm test                 # 41 tests, no network or keys needed
 npm start                # http://localhost:3000
 ```
 
 | Variable | Needed for | Notes |
 |---|---|---|
-| `OPENAI_API_KEY` | Translation, extraction, voice | Without it, terms can still be typed into the edit forms |
+| `AI_PROVIDER` | Choosing the AI provider | `gemini` or `openai` (default `openai` if unset) |
+| `GEMINI_API_KEY` | Translation, extraction, voice | Free-tier key from Google AI Studio. Without a key, terms can still be typed into the edit forms |
+| `GEMINI_MODEL` | Optional | Default `gemini-3.5-flash-lite` |
+| `OPENAI_API_KEY` | Only with `AI_PROVIDER=openai` | |
 | `STRIPE_SECRET_KEY` | Checkout and subscription | Must start with `sk_test_` or `rk_test_`; a restricted test key with Checkout Sessions write access is enough |
 | `STRIPE_WEBHOOK_SECRET` | Signed webhooks | Printed by `stripe listen --print-secret` |
 | `REQUIRE_SUBSCRIPTION` | Optional | `true` makes the exporter subscribe before quoting |
@@ -49,7 +53,7 @@ For webhooks, install the [Stripe CLI](https://docs.stripe.com/stripe-cli) and r
 
 Create the manufacturer account first (the sandbox supports one merchant), then the buyer in a private window. Pay with Stripe's test card `4242 4242 4242 4242`.
 
-`npm run demo:reset` prepares a clean demo on a separate database with a French buyer and a Tamil Nadu manufacturer, and runs the server and webhook forwarder in the background. `npm run demo:status` reports what is running and whether OpenAI credits are available. See [docs/DEMO.md](docs/DEMO.md).
+`npm run demo:reset` prepares a clean demo on a separate database with a French buyer and a Tamil Nadu manufacturer, and runs the server and webhook forwarder in the background. `npm run demo:status` reports what is running and whether the AI provider answers. See [docs/DEMO.md](docs/DEMO.md).
 
 ## How it is built
 
@@ -58,7 +62,7 @@ Browser (HTML, CSS, JS; no framework, strict CSP)
    │  same-origin JSON, HttpOnly session cookie
 Node HTTP server (src/server.mjs) ── SQLite (node:sqlite)
    ├─ src/domain.mjs      order state machine, quotation, approvals, payment matching
-   └─ src/providers.mjs   OpenAI, Stripe, WhatsApp calls and signature checks
+   └─ src/providers.mjs   AI provider adapter (Gemini, OpenAI), Stripe, WhatsApp calls and signature checks
 ```
 
 - **Money** is integer euro cents, calculated only on the server.
@@ -70,8 +74,11 @@ More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API_CONTRACT.md](docs/
 
 ## Limits
 
+The demo uses Gemini's free tier, where Google may use prompts to improve its products. Use synthetic data only; do not send confidential commercial terms.
+
+
 This is a hackathon prototype, not a production service. It supports one manufacturer, EUR only and France as the destination. There is no email verification, password reset, tax or customs calculation, escrow, payout routing, or subscription self-service. Accepting real export payments from India needs an activated Stripe India account and the items listed in [docs/STRIPE.md](docs/STRIPE.md).
 
 ## Licence and credits
 
-Original code is released under the [MIT licence](LICENSE). Bundled third-party files keep their own licences: Motion (MIT, `public/vendor/MOTION-LICENSE.md`) and Inter (SIL OFL, `public/fonts/OFL.txt`). The Stripe wordmark is Stripe's trademark, used to state that payments are powered by Stripe. Deloa is an independent project and is not affiliated with or endorsed by Stripe or OpenAI.
+Original code is released under the [MIT licence](LICENSE). Bundled third-party files keep their own licences: Motion (MIT, `public/vendor/MOTION-LICENSE.md`) and Inter (SIL OFL, `public/fonts/OFL.txt`). The Stripe wordmark is Stripe's trademark, used to state that payments are powered by Stripe. Deloa is an independent project and is not affiliated with or endorsed by Stripe, Google or OpenAI.

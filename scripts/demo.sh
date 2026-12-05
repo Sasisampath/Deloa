@@ -60,13 +60,26 @@ status() {
   [ -n "$(listener_pid)" ] && echo "Webhook forwarder: running" || echo "Webhook forwarder: NOT running"
   case "$(val STRIPE_SECRET_KEY .env)" in sk_test_*|rk_test_*) echo "Stripe key:        test key present";; "") echo "Stripe key:        missing";; *) echo "Stripe key:        NOT a test key (the server will refuse it)";; esac
   [ -n "$(val STRIPE_WEBHOOK_SECRET .env)" ] && echo "Webhook secret:    present" || echo "Webhook secret:    missing"
-  k="$(val OPENAI_API_KEY .env)"; m="$(val OPENAI_MODEL .env)"; m=${m:-gpt-4.1-mini}
-  if [ -z "$k" ]; then echo "OpenAI:            no key in .env"
-  else # one minimal real request: tells "ready" apart from "key accepted but no credits"
-    r=$(curl -s -m 30 https://api.openai.com/v1/responses -H "Authorization: Bearer $k" -H 'Content-Type: application/json' -d "{\"model\":\"$m\",\"store\":false,\"input\":\"ok\",\"max_output_tokens\":16}")
-    case "$r" in *insufficient_quota*) echo "OpenAI:            key accepted, NO CREDITS (translation, extraction and voice will fail)";;
-      *'"error": {'*|*'"error":{'*) echo "OpenAI:            request rejected (check the key and OPENAI_MODEL)";;
-      *'"status"'*) echo "OpenAI:            READY ($m answered)";; *) echo "OpenAI:            unreachable";; esac
+  p="$(val AI_PROVIDER .env)"; p=${p:-openai}
+  if [ "$p" = gemini ]; then # one minimal real request: tells "ready" apart from "key accepted but quota used up"
+    k="$(val GEMINI_API_KEY .env)"; m="$(val GEMINI_MODEL .env)"; m=${m:-gemini-3.5-flash-lite}
+    if [ -z "$k" ]; then echo "AI (Gemini):       no GEMINI_API_KEY in .env"
+    else
+      r=$(curl -s -m 30 "https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent" -H "x-goog-api-key: $k" -H 'Content-Type: application/json' -d '{"contents":[{"parts":[{"text":"ok"}]}],"generationConfig":{"maxOutputTokens":8}}')
+      case "$r" in *RESOURCE_EXHAUSTED*) echo "AI (Gemini):       key accepted, QUOTA REACHED (translation, extraction and voice will fail until it resets)";;
+        *'"error"'*) echo "AI (Gemini):       request rejected (check GEMINI_API_KEY and GEMINI_MODEL)";;
+        *'"candidates"'*) echo "AI (Gemini):       READY ($m answered)";; *) echo "AI (Gemini):       unreachable";; esac
+    fi
+  elif [ "$p" = openai ]; then
+    k="$(val OPENAI_API_KEY .env)"; m="$(val OPENAI_MODEL .env)"; m=${m:-gpt-4.1-mini}
+    if [ -z "$k" ]; then echo "AI (OpenAI):       no OPENAI_API_KEY in .env"
+    else
+      r=$(curl -s -m 30 https://api.openai.com/v1/responses -H "Authorization: Bearer $k" -H 'Content-Type: application/json' -d "{\"model\":\"$m\",\"store\":false,\"input\":\"ok\",\"max_output_tokens\":16}")
+      case "$r" in *insufficient_quota*) echo "AI (OpenAI):       key accepted, NO CREDITS (translation, extraction and voice will fail)";;
+        *'"error": {'*|*'"error":{'*) echo "AI (OpenAI):       request rejected (check the key and OPENAI_MODEL)";;
+        *'"status"'*) echo "AI (OpenAI):       READY ($m answered)";; *) echo "AI (OpenAI):       unreachable";; esac
+    fi
+  else echo "AI:                AI_PROVIDER must be gemini or openai"
   fi
 }
 

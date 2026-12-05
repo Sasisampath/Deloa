@@ -3,26 +3,26 @@
 ## Before leaving
 
 - [ ] Laptop charged; charger packed
-- [ ] Phone hotspot ready (Stripe and OpenAI need internet)
+- [ ] Phone hotspot ready (Stripe and Gemini need internet)
 - [ ] `data/demo-accounts.txt` open in a text editor
 
 ## On arrival
 
-- [ ] If OpenAI credits are offered: add them to the organisation that owns the key in `.env` (or paste the new key into `OPENAI_API_KEY`, then `npm run demo:down` and `npm run demo:up`)
+- [ ] `.env` has `AI_PROVIDER=gemini` and `GEMINI_API_KEY` (after changing it: `npm run demo:down`, then `npm run demo:up`)
 - [ ] `npm run demo:reset` → "Clean demo ready"
-- [ ] `npm run demo:status` → server and forwarder running; note the OpenAI line
+- [ ] `npm run demo:status` → server and forwarder running; the AI line says READY
 - [ ] Open http://localhost:3000 in a normal window (seller) and a private window (buyer); sign both in
 - [ ] Footer of the workspace shows "AI key configured" and "Stripe test key configured" (in the account's language)
 
 ## Five-minute rehearsal
 
 - [ ] Buyer: new enquiry
-- [ ] Send one French message. Translation appears → OpenAI works. "HTTP 429" → no credits; use the edit forms under the agreement in the demo
+- [ ] Send one French message. Translation appears → Gemini works. "AI quota reached" → wait a minute, or use the edit forms under the agreement in the demo
 - [ ] Fill terms, both approve, pay with `4242 4242 4242 4242`
 - [ ] Order shows paid on both windows; webhook tab shows `checkout.session.completed` with `[200]`
-- [ ] If OpenAI works: record a short voice note and check the transcript lands in the message box
+- [ ] Record a short voice note and check the transcript lands in the message box
 
-## Once OpenAI credits exist (not yet verified)
+## Still to try by hand (not yet verified)
 
 - [ ] French → Tamil and Tamil → French translation reads correctly
 - [ ] Extracted terms match the message; prices only when stated in EUR

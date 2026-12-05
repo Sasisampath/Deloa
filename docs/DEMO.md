@@ -19,7 +19,7 @@ Logins are in `data/demo-accounts.txt`. Both processes keep running after you cl
 npm run demo:status
 ```
 
-Shows whether the server and forwarder are up, and makes one tiny OpenAI request to tell you whether credits are available. `npm run demo:down` stops everything.
+Shows whether the server and forwarder are up, and makes one tiny request to the AI provider (Gemini) to tell you whether it answers. `npm run demo:down` stops everything.
 
 Open http://localhost:3000 in two windows: seller in a normal window, buyer in a private window.
 
@@ -27,10 +27,10 @@ Open http://localhost:3000 in two windows: seller in a normal window, buyer in a
 
 1. Seller signed in (normal window), buyer signed in (private window), side by side.
 2. Buyer presses "Nouvelle demande à Kovai Textiles" so an empty deal is open in both windows.
-3. Run `npm run demo:status`. "OpenAI: READY" → script A. "NO CREDITS" → script B.
+3. Run `npm run demo:status`. "AI (Gemini): READY" → script A. "QUOTA REACHED" or anything else → script B.
 4. Have `4242 4242 4242 4242` on the clipboard.
 
-## Live script A — OpenAI working (2 min 45 s)
+## Live script A — AI working (2 min 45 s)
 
 | Time | Do | Say |
 |---|---|---|
@@ -44,24 +44,24 @@ Open http://localhost:3000 in two windows: seller in a normal window, buyer in a
 | 2:30 | Seller: Exporter plan panel | "Revenue is a €29 monthly exporter subscription on Stripe Billing, separate from the buyer's deposit." |
 | 2:45 | Stop | "AI understands. Humans approve. Stripe executes and verifies." |
 
-## Live script B — no OpenAI credits (2 min 30 s)
+## Live script B — AI quota reached or offline (2 min 30 s)
 
 Before going on, also fill the terms through the edit forms (buyer: Custom cotton tote bags, 100, logo, France; seller: €2.50, €40.00, 30%, 21 days) so the agreement is complete and unapproved.
 
 | Time | Do | Say |
 |---|---|---|
 | 0:00 | Landing page hero | Same opening |
-| 0:15 | Buyer sends the French message; Deloa shows the provider error | "Our OpenAI account has no credits today, and Deloa says so. It never fakes a translation. Translation and extraction are built and tested against fixtures; I'll show the rest live." |
+| 0:15 | Buyer sends the French message; Deloa shows the provider error | "The free AI quota is used up right now, and Deloa says so. It never fakes a translation. I'll show the rest live." |
 | 0:35 | Point at the completed agreement | "These terms were typed in by each side. Totals are calculated by the server in cents: €290, deposit €87." |
 | 0:55 | Buyer changes quantity to 120 in the edit form | "Any change creates a new version, clears the seller's prices and resets approvals." Seller re-enters prices |
 | 1:20 | Both approve; pay; return | Same lines as script A from 1:15 |
 | 2:30 | Stop | Same close |
 
-Destination must be `France` exactly. Voice notes need OpenAI credits; recording itself works.
+Destination must be `France` exactly. Voice notes are transcribed by Gemini into the message box for review; speak clearly and check numbers before sending.
 
 ## If asked
 
-- **What is real?** Stripe test-mode Checkout, signed webhooks, server-side verification, subscription. OpenAI calls are real when credits exist.
+- **What is real?** Stripe test-mode Checkout, signed webhooks, server-side verification, subscription. Translation, extraction and transcription are real Gemini calls (free tier, synthetic data).
 - **What is not?** WhatsApp is not connected. No real money moves. Landing-page figures are illustrative.
 - **How is "paid" decided?** Only from Stripe: a signed `checkout.session.completed` event or the server re-reading the session. Never from the redirect.
 
@@ -71,6 +71,6 @@ Destination must be `France` exactly. Voice notes need OpenAI credits; recording
 |---|---|
 | Page does not load | `npm run demo:status`, then `npm run demo:up` |
 | Paid state does not appear | Press "Vérifier le paiement" (Check payment status); the server re-reads the session from Stripe even if the webhook tab is down |
-| "Provider returned HTTP 429" | OpenAI has no credits; switch to the edit forms under the agreement |
+| "AI quota reached; nothing was saved" | The free Gemini quota is used up for the moment; wait a minute, or use the edit forms under the agreement |
 | "Try again in a minute" | Rate limit (30 writes/min); wait |
 | Card declined | Use `4242 4242 4242 4242`; `4000 0000 0000 0002` is the deliberate decline card |

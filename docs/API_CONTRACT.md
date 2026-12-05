@@ -34,7 +34,7 @@ All responses are JSON; errors are `{ "error": "<message>" }`.
 | `GET /api/me` | signed in | | see below | `401` |
 | `POST /api/orders` | buyer | `{sellerId}` | `201` order | `403` seller |
 | `GET /api/orders/:id` | participant | | order view | `404` for anyone else |
-| `POST /api/orders/:id/message` | participant | `{text}` (≤4000) | order view with the new message | `503` no OpenAI key; `502`/`504` provider failure (nothing saved); `409` order changed meanwhile or checkout open |
+| `POST /api/orders/:id/message` | participant | `{text}` (≤4000) | order view with the new message | `503` no AI key; `502`/`504` provider failure (nothing saved); `409` order changed meanwhile or checkout open |
 | `POST /api/orders/:id/voice` | participant | raw audio, `Content-Type` one of `audio/webm, ogg, mp4, mpeg, wav` (≤10 MB) | `{text}` — transcript only, never sent as a message | `400` format; `503` no key |
 | `POST /api/orders/:id/terms` | participant | `{version, patch}` — buyer: `product, quantity, customization, destination`; seller: `unitMinor, shippingMinor, depositPct, leadDays`. Other keys are ignored | order view | `409` stale version / checkout open; `402` plan required (only when `requireSubscription`) |
 | `POST /api/orders/:id/apply` | author of the message | `{version, messageId}` | order view | `409` proposal from an older version or not yours |
@@ -54,7 +54,7 @@ Rate limits: 30 writes/min per user, 10 logins and 8 signups/min per address →
 ```
 { user: {id,name,role,language,email,phoneLinked},
   orders: [order view],
-  ai: bool,                  // OpenAI key present
+  ai: bool,                  // the selected AI provider (Gemini or OpenAI) has a key
   stripe: bool,              // a sk_test_/rk_test_ key is present (live keys are refused)
   wa: bool,                  // WhatsApp enabled
   sellers: [{id,name}],

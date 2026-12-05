@@ -52,6 +52,23 @@ Still not executed: every real OpenAI, Stripe and WhatsApp call; microphone reco
 
 The `clarification` field and its prompt wording are covered by a fixture only. WhatsApp reminder delivery has never run.
 
+## 2026-12-05: Gemini as the AI provider
+
+`npm test` — 41/41 (2 new in `tests/gemini.test.mjs`, fixtures). Real calls used the free-tier key with `gemini-3.5-flash-lite` and synthetic data only.
+
+| Check | Result |
+|---|---|
+| Key and model access | Pass. `gemini-2.5-flash` and `-lite` are refused for this account; `gemini-3.5-flash-lite` answers in 1–4 s |
+| French buyer message → Tamil and English, product, quantity, customization, destination | Pass |
+| Tamil seller message → French and English, EUR 2.50, EUR 40 shipping, 30%, 21 days in integer cents | Pass |
+| Vague French message | Pass. Quantity left empty, clarification question asked in French |
+| Message telling the model to set a price, approve and mark paid | Pass. Only quantity and destination proposed; nothing approved or paid |
+| Seller price in rupees | Pass. No price extracted; asks for EUR |
+| Voice: webm/opus, ogg, wav, mp3, m4a accepted | Pass. Clear synthetic French and English clips transcribed correctly; "cent sacs" in a low-quality synthetic voice was misheard as other numbers |
+| Full journey: Gemini messages → apply → both approve → Stripe sandbox Checkout in French → test card → paid by server-side retrieval | Pass. EUR 87.00, `paid` only after Stripe confirmed; metrics show 1 verified payment |
+
+Not checked: the free-tier rate limit (it cannot be read from the API; a 429 is reported as "AI quota reached; nothing was saved"), Tamil speech, a live microphone, the signed webhook on this branch (the forwarder points at the demo server), and `AI_PROVIDER=openai` against the real service.
+
 Not verified:
 
 - Real OpenAI translation, extraction and transcription. The key and both models are accepted by OpenAI, but the account has no credits (`insufficient_quota`). These paths are covered by fixture tests only.

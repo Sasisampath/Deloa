@@ -6,7 +6,7 @@ flowchart TD
   S[Seller web / Tamil] --> API
   WA[WhatsApp Cloud API] -->|signed webhook| W[Channel adapter]
   W --> API
-  API --> AI[OpenAI Responses / Audio transcription]
+  API --> AI[AI adapter: Gemini generateContent, or OpenAI Responses]
   AI -->|schema-validated proposal| API
   API --> D[(SQLite: users, sessions, orders, events)]
   API -->|authorized checkout request| ST[Stripe Checkout sandbox]
