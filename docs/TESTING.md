@@ -69,6 +69,19 @@ The `clarification` field and its prompt wording are covered by a fixture only. 
 
 Not checked: the free-tier rate limit (it cannot be read from the API; a 429 is reported as "AI quota reached; nothing was saved"), Tamil speech, a live microphone, the signed webhook on this branch (the forwarder points at the demo server), and `AI_PROVIDER=openai` against the real service.
 
+## 2026-12-05: integrated build (`integration/final`: backend + Gemini + frontend `fe6b90f`)
+
+`npm test` — 41/41. Codex's two-account browser journey (`frontend-tests/product.browser.cjs`) passed against the integrated server with the real Gemini and Stripe sandbox keys, desktop and 390 px: landing, onboarding, manufacturer signup, saved profile, permanent link, anonymous enquiry, buyer signup and conversion, terms, both approvals, Ask Deloa (real Gemini, HTTP 200), returning sign-in.
+
+| Check | Result |
+|---|---|
+| Real deposit on the integrated build: buyer pressed Pay, hosted Checkout, Stripe test card entered by hand in a normal browser | Pass. EUR 156.00 |
+| Confirmation | Pass. Signed `checkout.session.completed` delivered by the Stripe CLI forwarder, HTTP 200; order `paid` with a Stripe payment intent |
+| Buyer view after return | Pass. "Deposit of €156.00 received and verified by Stripe" |
+| Manufacturer dashboard | Pass. Verified deposits €156.00, 1 confirmed; awaiting payment 0 |
+| "Please try again" in hosted Checkout reported from the automated browser test | Not reproduced by hand. Stripe shows those four sessions as open and unpaid with no payment intent: the hosted form never submitted a payment, so nothing was declined and nothing reached Deloa. The same build, key and card succeed in a normal browser. Most likely Stripe's hosted page rejecting the automated browser; that cause is our inference, not confirmed by Stripe |
+| Tamil translation returned in Latin letters once | Fixed in the prompt (Tamil script required); rechecked on three real messages |
+
 Not verified:
 
 - Real OpenAI translation, extraction and transcription. The key and both models are accepted by OpenAI, but the account has no credits (`insufficient_quota`). These paths are covered by fixture tests only.

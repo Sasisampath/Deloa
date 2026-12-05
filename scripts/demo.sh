@@ -1,7 +1,7 @@
 #!/bin/sh
 # Deloa demo runner: starts the server and the Stripe webhook forwarder in the background,
 # detached from any terminal or browser, on a separate demo database.
-#   sh scripts/demo.sh up | down | reset | status
+#   sh scripts/demo.sh up | down | reset | fresh | status
 cd "$(dirname "$0")/.." || exit 1
 PORT=3000; B="http://localhost:$PORT"; DB=data/demo.sqlite; ACC=data/demo-accounts.txt
 EVENTS=checkout.session.completed,checkout.session.async_payment_succeeded,checkout.session.async_payment_failed,checkout.session.expired,customer.subscription.deleted,customer.subscription.updated
@@ -55,6 +55,9 @@ reset() {
     || { echo "Account creation failed (seller $s, buyer $b)"; exit 1; }
 }
 
+# Empty database and no accounts: use this when the demo starts with a manufacturer signing up through onboarding.
+fresh() { down; rm -f $DB $DB-shm $DB-wal; up || exit 1; echo "Empty demo ready: no accounts yet. The first manufacturer to sign up becomes the sandbox merchant."; }
+
 status() {
   alive && echo "Server:            running at $B" || echo "Server:            NOT running (sh scripts/demo.sh up)"
   [ -n "$(listener_pid)" ] && echo "Webhook forwarder: running" || echo "Webhook forwarder: NOT running"
@@ -83,4 +86,4 @@ status() {
   fi
 }
 
-case "$1" in up) up;; down) down;; reset) reset;; status) status;; *) echo "usage: sh scripts/demo.sh up|down|reset|status"; exit 1;; esac
+case "$1" in up) up;; down) down;; reset) reset;; fresh) fresh;; status) status;; *) echo "usage: sh scripts/demo.sh up|down|reset|fresh|status"; exit 1;; esac

@@ -14,6 +14,7 @@
     "demo:up": "sh scripts/demo.sh up",
     "demo:down": "sh scripts/demo.sh down",
     "demo:reset": "sh scripts/demo.sh reset",
+    "demo:fresh": "sh scripts/demo.sh fresh",
     "demo:status": "sh scripts/demo.sh status"
   },
   "license": "MIT"

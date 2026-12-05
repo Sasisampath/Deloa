@@ -13,7 +13,9 @@ This stops anything running, wipes the demo database, starts the server and the 
 - **Kovai Textiles** — manufacturer in Coimbatore, Tamil Nadu; Tamil interface
 - **Atelier Lyon** — buyer in Lyon; French interface
 
-Logins are in `data/demo-accounts.txt`. Both processes keep running after you close the terminal. They stop on a restart of the laptop; then run `npm run demo:up`.
+Logins are in `data/demo-accounts.txt`.
+
+To show the full journey from the landing page (onboarding → manufacturer signup → profile → business link → buyer enquiry → Living Deal → deposit), start with `npm run demo:fresh` instead: it gives an empty database with no accounts. The sandbox allows one manufacturer, so a second manufacturer signup is refused until the next `demo:fresh`. Both processes keep running after you close the terminal. They stop on a restart of the laptop; then run `npm run demo:up`.
 
 ```bash
 npm run demo:status
