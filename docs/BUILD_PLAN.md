@@ -24,3 +24,7 @@
 7. Record actual test evidence and backup video; no mocked payment. Do not claim 50% of entire project objectively completed: external integration and UX validation are critical unverified tasks. This package is a substantial runnable first-phase foundation.
 
 Current status and test results are in `docs/TESTING.md`.
+
+## Frontend integration branch · 2026-12-05
+
+The frontend at `frontend/agent-experience` connects the approved onboarding to the sales lifecycle API at `8c9900b`. The product flow covers profile saving, the full-width manufacturer workspace, public buyer enquiries, conversion after authentication, and the existing agreement and payment path. See the [frontend handoff](AGENT_FRONTEND_HANDOFF.md) for ownership, validation and remaining provider dependencies.
