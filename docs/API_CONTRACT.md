@@ -157,6 +157,34 @@ GET /api/metrics:
 
 Do not show: a count or amount not taken from `/api/metrics`; a reminder as "sent on WhatsApp" unless its `channel` is `whatsapp`; market recommendations, buyer leads or marketplace publishing, none of which exist in the backend.
 
+## Listing assistant (added 2026-12-05, on `main`)
+
+One new route. Nothing else changed.
+
+| Route | Who | Body | Success | Notable errors |
+|---|---|---|---|---|
+| `POST /api/listing` | seller | `{product?, language?}`. `product` must be one of `profile.products` exactly (default: the first). `language` is `'en'` (default), `'fr'` or `'ta'` | `200 {listing, notice}` in 3–5 s | `403` buyer; `409` no saved profile, or the profile has no products; `400` product not in the profile, or bad language; `503` no AI key; `502` AI failure, quota reached, or the draft made an unsupported claim (show the message, offer retry); `429` more than 6 a minute |
+
+```
+listing: { product, language,
+  title,                       // ≤ 120 chars
+  description,                 // plain text, about 60–110 words
+  channels: [{name, reason}],  // 1–6 kinds of channel to consider; suggestions, not connected integrations
+  enquiryCopy,                 // plain text; already contains the manufacturer's permanent link
+  wholesale: { minimumOrderUnits|null, leadTimeDays|null, madeIn, languages: ['ta','en',…], pricing: 'on request' },  // from the saved profile, not from the model
+  link,                        // same as enquiryLink in /api/me
+  generatedAt }
+notice: string                 // show it next to the draft
+```
+
+Frontend rules:
+
+- Offer the product choice from `me.profile.products`. With no profile or no products, send the manufacturer to Settings instead of calling the route.
+- Show the result as a draft with a copy button per block (title, description, wholesale facts, enquiry copy). The manufacturer publishes it by hand.
+- Nothing is stored: a new call gives a new draft. Keep the last draft in page state if it should survive navigation.
+- Do not show channel suggestions as "connected", "published" or "recommended markets". Deloa publishes nothing and has no marketplace integration. Do not add demand figures, buyer counts or prices around the draft.
+- Label `wholesale.pricing` as "Price on request"; a price exists only inside a Living Deal.
+
 ## Not available to the frontend
 
 - WhatsApp: disabled; `wa` is `false` and `/api/pair` returns `503`. Do not show a WhatsApp entry point as working.

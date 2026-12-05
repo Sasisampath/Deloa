@@ -19,6 +19,7 @@ Status on 5 December 2026. "Verified" means run against the real provider in tes
 | Manufacturer dashboard with metrics from stored enquiries, orders and Stripe-verified payments | Working; verified after a real sandbox payment |
 | Exporter subscription on Stripe Billing | Verified in the Stripe sandbox on the earlier build; on the final build the Checkout session was created but not paid again |
 | Payment reminders (once a day, three per order) | Recorded in the app; backend only |
+| Listing assistant: product title, description, wholesale facts, channel suggestions and enquiry copy with the business link, for manual publishing | Backend verified with real Gemini calls; no screen yet |
 
 ## Present in code, not working
 
@@ -30,9 +31,14 @@ Status on 5 December 2026. "Verified" means run against the real provider in tes
 ## Roadmap (not built)
 
 1. **Discover:** sourced market intelligence and export market recommendations.
-2. **Distribute:** product listing preparation for marketplaces. No listing is published anywhere today.
+2. **Distribute:** publishing listings to marketplaces. Today Deloa only drafts the copy; the manufacturer publishes it by hand.
 3. **WhatsApp:** enquiries, replies and template payment reminders, once Meta eligibility and credentials exist.
 4. **Many manufacturers:** Stripe Connect to route deposits to each exporter, with a per-order fee.
 5. **Production basics:** email verification, password reset, subscription self-service through the Stripe Customer Portal, tax and customs handling.
+
+## Pricing
+
+- **Implemented today:** a flat exporter subscription (EUR 29 per month in the prototype) on Stripe Billing.
+- **Proposed after reviewer feedback, not built:** free business profiles and storefront links, with prepaid AI credits for commercial tasks such as listing drafts, translation and term extraction. No credit balance, top-up or metering exists in the code.
 
 Deloa does not scrape buyers or generate leads, and does not claim to.

@@ -193,3 +193,22 @@ test('HTTP clarification is stored as a question only; reminders need an approve
   assert.equal(ok(await buyer(`/api/orders/${id}`)).reminders.length, 1);
   assert.equal(ok(await seller('/api/metrics')).orders.approved, 1);
 });
+
+// ---- listing assistant: model output is a draft; unsupported claims are refused ----
+import { checkListing } from '../src/providers.mjs';
+test('listing draft: link inserted, unsupported price or certification claims refused', () => {
+  const facts = { businessName: 'Kovai Textiles', product: 'Cotton tote bags', minimumOrderUnits: 50 }, link = 'http://x/s/kovai-textiles';
+  const ok = { title: 'Custom cotton tote bags', description: 'Made to order in Coimbatore.', channels: [{ name: 'B2B marketplaces', reason: 'Buyers search by product type.' }, { name: '', reason: 'dropped' }], enquiryCopy: 'Send us your enquiry: {LINK}' };
+  const d = checkListing(ok, facts, link);
+  assert.equal(d.enquiryCopy, 'Send us your enquiry: ' + link); assert.equal(d.channels.length, 1);
+  assert.ok(checkListing({ ...ok, enquiryCopy: 'Write to us.' }, facts, link).enquiryCopy.endsWith('\n' + link));
+  for (const bad of [{ ...ok, description: 'Only €2.50 per bag.' }, { ...ok, title: 'GOTS certified tote bags' }, { ...ok, description: 'From 200 rupees each.' }, { ...ok, channels: [] }, { ...ok, title: '' }, null])
+    assert.throws(() => checkListing(bad, facts, link), { status: 502 });
+  assert.equal(checkListing({ ...ok, title: 'GOTS certified tote bags' }, { ...facts, about: 'GOTS certified unit' }, link).title, 'GOTS certified tote bags', 'a claim present in the profile is allowed');
+});
+test('HTTP listing: seller with a profile product only', async () => {
+  ok(await anon('/api/listing', {}), 401); ok(await buyer('/api/listing', {}), 403);
+  ok(await seller('/api/listing', {}), 409); // this profile was last saved with no products: nothing to write about
+  ok(await seller('/api/profile', { businessName: 'Kovai Textiles Mills', products: ['Tote bags'] }));
+  ok(await seller('/api/listing', { product: 'Silk sarees' }), 400); ok(await seller('/api/listing', { language: 'de' }), 400);
+});

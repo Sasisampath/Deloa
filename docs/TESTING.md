@@ -103,6 +103,10 @@ Real providers, synthetic data, demo database. Nothing in this table is a fixtur
 
 Fixture-only (not real-provider evidence): the 41 automated tests, including quota exhaustion, blocked or malformed model output, bad webhook signatures, wrong amounts and live-mode events.
 
+## 2026-12-05: listing assistant
+
+`npm test` — 43/43 (2 new: draft checks and access rules; fixtures). Real Gemini, demo profile: an English draft for "Custom cotton tote bags" and a French draft for "Embroidered table linen" returned in about 4 s each, used only profile facts (Coimbatore, 50 units, 21 days, Tamil and English), stated no price or certification, and carried the business link. No screen exists yet, so this was called through the API only.
+
 Not verified:
 
 - Real OpenAI translation, extraction and transcription. The key and both models are accepted by OpenAI, but the account has no credits (`insufficient_quota`). These paths are covered by fixture tests only.
