@@ -1,0 +1,14 @@
+.git
+.claude
+.agents
+.env
+.env.*
+!.env.example
+data
+node_modules
+*.sqlite*
+*.log
+PROGRESS.md
+docs
+tests
+frontend-tests
