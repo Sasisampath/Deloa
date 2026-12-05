@@ -1,8 +1,8 @@
-# Deloa — Good deals. Beyond borders.
+# Deloa — Your AI international sales team
 
 **AI understands. Humans approve. Stripe executes and verifies payment.**
 
-Deloa turns a cross-border buyer–seller conversation into a versioned order that both sides approve, then collects the deposit through Stripe Checkout and marks it paid only when Stripe confirms it. The reference case is a French buyer ordering custom cotton bags from a Tamil-speaking manufacturer in India.
+Discover → Distribute → Capture → Convert → Collect. Today Deloa captures an overseas enquiry through a manufacturer's own link, turns the buyer–seller conversation into a versioned order that both sides approve, then collects the deposit through Stripe Checkout and marks it paid only when Stripe confirms it. The reference case is a French buyer ordering custom cotton bags from a Tamil-speaking manufacturer in India.
 
 Cross-Border track · Stripe × The Product Folks hackathon · December 2026
 
@@ -13,7 +13,11 @@ Cross-Border track · Stripe × The Product Folks hackathon · December 2026
 | Capability | Status |
 |---|---|
 | Buyer and seller accounts, roles, English / French / Tamil interface | Working |
-| Living agreement: versioned terms, server-calculated totals in integer cents, approvals tied to one version | Working, 32 automated tests |
+| Living agreement: versioned terms, server-calculated totals in integer cents, approvals tied to one version | Working, 39 automated tests |
+| Manufacturer business profile and shareable enquiry link (`/s/<slug>`); enquiries convert into a living agreement | Backend working and tested; the screens are in progress |
+| Dashboard metrics from stored enquiries, orders and Stripe-verified payments | Backend working and tested |
+| Payment reminders (once a day, three per order) | Recorded in the app. WhatsApp delivery is not connected |
+| Market intelligence, export market recommendations, marketplace listing preparation | Not built. No buyer scraping and no marketplace publishing |
 | Deposit through Stripe hosted Checkout (test mode) | Verified against the real Stripe sandbox |
 | Payment confirmation by signed webhook and by server-side retrieval | Verified against the real Stripe sandbox |
 | Declined card, cancelled Checkout, duplicate webhook events | Verified against the real Stripe sandbox |
@@ -30,7 +34,7 @@ Requires Node.js 22.13 or later. There is nothing to install: no dependencies, n
 
 ```sh
 cp .env.example .env     # then fill in the keys below
-npm test                 # 32 tests, no network or keys needed
+npm test                 # 39 tests, no network or keys needed
 npm start                # http://localhost:3000
 ```
 

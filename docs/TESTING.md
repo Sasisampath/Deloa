@@ -37,6 +37,21 @@ Still not executed: every real OpenAI, Stripe and WhatsApp call; microphone reco
 | Voice recording in the browser | Pass with a simulated microphone in headless Chromium: about 42 kB of `audio/webm` uploaded and forwarded |
 | Mascot states on real server responses | Pass: idle, listening, working, attention, agreed, paid celebration once, none under reduced motion |
 
+## 2026-12-05: sales lifecycle backend (branch `backend/sales-lifecycle`)
+
+`npm test` — 39/39 (the 32 earlier tests unchanged, 7 new in `tests/sales.test.mjs`). One run against the real providers on a throwaway database:
+
+| Check | Result |
+|---|---|
+| Profile saved; `/s/<slug>` redirects to `/?seller=<slug>`; public profile has no private fields | Pass |
+| Anonymous enquiry through the link; converted by a buyer with the claim token; typed product, quantity and France prefilled | Pass |
+| Real Stripe Checkout Session for the converted order (EUR 87.00 deposit of EUR 290.00), unpaid on reconcile, then expired | Pass. Payment by card was not repeated; that code is unchanged |
+| Metrics show the enquiry, the order awaiting payment and zero verified payments | Pass |
+| Reminder recorded on an approved, unpaid order | Pass, channel `in_app` |
+| Real OpenAI message on the converted order | Fails as expected: HTTP 429, no credits; nothing saved |
+
+The `clarification` field and its prompt wording are covered by a fixture only. WhatsApp reminder delivery has never run.
+
 Not verified:
 
 - Real OpenAI translation, extraction and transcription. The key and both models are accepted by OpenAI, but the account has no credits (`insufficient_quota`). These paths are covered by fixture tests only.
