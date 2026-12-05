@@ -37,7 +37,7 @@ down() {
 }
 
 signup() { # role name language
-  curl -s -m 10 -o /dev/null -w '%{http_code}' -H "Origin: $B" -H 'Content-Type: application/json' -X POST "$B/api/signup" \
+  curl -s -m 10 -c "data/.demo-$1.jar" -o /dev/null -w '%{http_code}' -H "Origin: $B" -H 'Content-Type: application/json' -X POST "$B/api/signup" \
     -d "{\"email\":\"$(val "$1_email" $ACC)\",\"password\":\"$(val "$1_password" $ACC)\",\"name\":\"$2\",\"role\":\"$1\",\"language\":\"$3\"}"
 }
 
@@ -51,8 +51,12 @@ reset() {
   fi
   up || exit 1
   s=$(signup seller "Kovai Textiles" ta); b=$(signup buyer "Atelier Lyon" fr)
-  [ "$s" = 201 ] && [ "$b" = 201 ] && echo "Clean demo ready: Kovai Textiles (seller, Tamil) and Atelier Lyon (buyer, French). Logins are in $ACC" \
-    || { echo "Account creation failed (seller $s, buyer $b)"; exit 1; }
+  # The manufacturer gets a saved business profile, so the permanent enquiry link exists from the start.
+  p=$(curl -s -m 10 -b data/.demo-seller.jar -o /dev/null -w '%{http_code}' -H "Origin: $B" -H 'Content-Type: application/json' -X POST "$B/api/profile" \
+    -d '{"businessName":"Kovai Textiles","description":"Made-to-order cotton bags and home textiles, printed or embroidered with your brand.","city":"Coimbatore","region":"Tamil Nadu","country":"India","products":["Custom cotton tote bags","Printed cotton pouches","Embroidered table linen"],"languages":["ta","en"],"minOrder":50,"leadDays":21}')
+  rm -f data/.demo-seller.jar data/.demo-buyer.jar
+  [ "$s" = 201 ] && [ "$b" = 201 ] && [ "$p" = 200 ] && echo "Clean demo ready: Kovai Textiles (seller, Tamil, link $B/s/kovai-textiles) and Atelier Lyon (buyer, French). Logins are in $ACC" \
+    || { echo "Account creation failed (seller $s, buyer $b, profile $p)"; exit 1; }
 }
 
 # Empty database and no accounts: use this when the demo starts with a manufacturer signing up through onboarding.

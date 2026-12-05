@@ -82,6 +82,27 @@ Not checked: the free-tier rate limit (it cannot be read from the API; a 429 is 
 | "Please try again" in hosted Checkout reported from the automated browser test | Not reproduced by hand. Stripe shows those four sessions as open and unpaid with no payment intent: the hosted form never submitted a payment, so nothing was declined and nothing reached Deloa. The same build, key and card succeed in a normal browser. Most likely Stripe's hosted page rejecting the automated browser; that cause is our inference, not confirmed by Stripe |
 | Tamil translation returned in Latin letters once | Fixed in the prompt (Tamil script required); rechecked on three real messages |
 
+## 2026-12-05: final readiness run on `main` (demo accounts, real Gemini and Stripe sandbox)
+
+Real providers, synthetic data, demo database. Nothing in this table is a fixture.
+
+| Check | Result |
+|---|---|
+| Manufacturer and buyer sign-in; saved profile and permanent link after `demo:reset` | Pass |
+| Anonymous French enquiry through `/s/kovai-textiles`; seller inbox; buyer conversion to a Living Deal | Pass |
+| Gemini French → Tamil and English; product, customization, destination extracted | Pass |
+| Clarification: quantity missing → "Combien de sacs en coton souhaitez-vous commander ?"; answered, applied | Pass |
+| Gemini Tamil → French; EUR 2.50, EUR 40, then 30% and 21 days across two messages | Pass |
+| Revision: buyer changes quantity to 120 → new version, seller prices cleared, approvals reset; Tamil re-quote extracted | Pass |
+| Mutual approval of version 8; Checkout Session EUR 99.90 of EUR 333.00, shown in French | Pass |
+| Deposit paid with Stripe's test card in the hosted page | Pass |
+| Signed `checkout.session.completed` delivered by the Stripe CLI, HTTP 200; order `paid`; metrics show 1 verified payment, EUR 99.90 | Pass |
+| Subscription: real Checkout Session for the Deloa Exporter plan, EUR 29.00 per month | Session created. Not paid on this build: the hosted form could not be completed from the automation pane. Payment, activation and cancellation by webhook were verified on the earlier build (see above); the billing code has not changed since |
+| Voice through the microphone button in Chrome (simulated microphone fed with synthetic speech), real Gemini | Pass. French and English transcribed exactly. Tamil transcribed in Tamil script; "2 euros 50 cents" came back as "250 cents", so numbers need a human check |
+| Microphone permission refused | Not confirmed. The automated browser never answered the permission prompt; the code shows "Microphone unavailable" when the browser refuses |
+
+Fixture-only (not real-provider evidence): the 41 automated tests, including quota exhaustion, blocked or malformed model output, bad webhook signatures, wrong amounts and live-mode events.
+
 Not verified:
 
 - Real OpenAI translation, extraction and transcription. The key and both models are accepted by OpenAI, but the account has no credits (`insufficient_quota`). These paths are covered by fixture tests only.

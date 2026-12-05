@@ -23,7 +23,7 @@ Cross-Border track · Stripe × The Product Folks hackathon · December 2026
 | Declined card, cancelled Checkout, duplicate webhook events | Verified against the real Stripe sandbox |
 | Exporter subscription (Deloa's own revenue) and its cancellation | Verified against the real Stripe sandbox |
 | Translation and term extraction (Google Gemini, structured output checked on the server) | Verified with real Gemini calls: French ↔ Tamil, product, quantity, price terms, clarification questions |
-| Voice notes (browser recording, Gemini transcription) | Verified with real Gemini calls on synthetic French and English clips. Not yet tried with a live microphone or Tamil speech |
+| Voice notes (browser recording, Gemini transcription) | Verified with real Gemini calls: synthetic French, English and Tamil speech through the microphone button with a simulated microphone. Not yet tried with a physical microphone |
 | OpenAI as an alternative provider (`AI_PROVIDER=openai`) | Implemented; fixture tests only, never run for real |
 | WhatsApp Cloud API adapter | Code present, disabled, never connected. Do not treat as working |
 
@@ -70,7 +70,7 @@ Node HTTP server (src/server.mjs) ── SQLite (node:sqlite)
 - **Any change to terms** creates a new version and clears both approvals.
 - **Paid** is set only from a Stripe session that matches the order, version, attempt, amount, currency and test mode.
 
-More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API_CONTRACT.md](docs/API_CONTRACT.md), [docs/STRIPE.md](docs/STRIPE.md), [docs/SECURITY.md](docs/SECURITY.md), [docs/ONE_PAGER.md](docs/ONE_PAGER.md).
+What is built and what is next: [docs/FEATURES.md](docs/FEATURES.md). More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API_CONTRACT.md](docs/API_CONTRACT.md), [docs/STRIPE.md](docs/STRIPE.md), [docs/SECURITY.md](docs/SECURITY.md), [docs/ONE_PAGER.md](docs/ONE_PAGER.md).
 
 ## Limits
 
@@ -81,4 +81,4 @@ This is a hackathon prototype, not a production service. It supports one manufac
 
 ## Licence and credits
 
-Original code is released under the [MIT licence](LICENSE). Bundled third-party files keep their own licences: Motion (MIT, `public/vendor/MOTION-LICENSE.md`) and Inter (SIL OFL, `public/fonts/OFL.txt`). The Stripe wordmark is Stripe's trademark, used to state that payments are powered by Stripe. Deloa is an independent project and is not affiliated with or endorsed by Stripe, Google or OpenAI.
+Original code is released under the [MIT licence](LICENSE). Bundled third-party files keep their own licences: Motion (MIT, `public/vendor/MOTION-LICENSE.md`), Inter (SIL OFL, `public/fonts/OFL.txt`) and the onboarding portraits (Pexels licence, `public/agent/portraits/SOURCES.md`). AI features use the Google Gemini API; payments use Stripe. The Stripe wordmark is Stripe's trademark, used to state that payments are powered by Stripe. Deloa is an independent project and is not affiliated with or endorsed by Stripe, Google or OpenAI.

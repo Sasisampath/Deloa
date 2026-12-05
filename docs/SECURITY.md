@@ -4,7 +4,9 @@ Prototype only; not legal advice or production approval. Use fictitious data, te
 
 Order trust: user messages and AI outputs are untrusted. Humans approve commercial terms. Checkout uses canonical integer amounts. Keep all payment links participant-restricted; do not send card details in chat. For India exports consult Stripe India docs, DGFT/RBI and professional advice; merchant remains responsible for trade restrictions, shipping, taxes and export documentation. No automated compliance claim, no KYC bypass, no unauthorized third-party processing. Meta terms eligibility, data consent, processing agreements and message templates must be checked. Open-source project does not remove provider terms.
 
-## Publication audit (5 December 2026)
+## Publication audit
+
+Repeated on 5 December 2026 on the final `main` (all branches, full history): no `.env`, database, log, demo-account or private-notes file is tracked; none of the four key values in the local `.env` appears in any tracked file or any commit; the only key-shaped string in history is the deliberate test fixture `sk-secret-value-should-be-redacted`; commits carry a GitHub no-reply address only; no personal email or local path is tracked. The Gemini key is sent in a request header, never in a URL, and Gemini and Stripe key shapes are redacted from provider error text. (5 December 2026)
 
 Run before making the repository public. Result: nothing sensitive would be published.
 
