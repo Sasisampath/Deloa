@@ -8,10 +8,10 @@ const LOCKED = ['checkout_creating', 'checkout_open'];
 
 let lang = ['fr', 'ta'].find(l => (navigator.language || '').startsWith(l)) || 'en';
 let me = null, caps = null, active = null, last = null, loginMode = false, busy = false, refreshing = false;
+let authSource = 'marketing', buyerIdentity = null;
 let chromeSig = '', editorKey = '', recorder = null, returnHandled = false;
 // Character inputs. Each one is set only by a real event: an in-flight request, a failed request, a server revision.
 let view = 'loading', flight = '', problem = '', info = '', voided = null;
-const ART = ['idle', 'listening', 'working', 'reviewing', 'agreed', 'attention'];
 const seen = new Map(); // order id -> Set of message ids already shown
 
 const t = (key, vars = {}) => (I[lang][key] ?? I.en[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
@@ -21,13 +21,18 @@ const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls)
 
 // ---------- motion (Motion for JavaScript, vendored in /vendor/motion.js; MIT) ----------
 // One engine, shared tokens. Everything stays visible if Motion is missing or the visitor prefers reduced motion.
-const M = window.Motion, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, moving = !!M && !calm;
+const M = window.Motion, motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+let moving = !!M && !motionPreference.matches;
+motionPreference.addEventListener('change', () => {
+  moving = !!M && !motionPreference.matches;
+  document.documentElement.classList.toggle('motion', moving);
+});
 const SPRING = { type: 'spring', stiffness: 320, damping: 26 }, SOFT = { type: 'spring', stiffness: 150, damping: 20 };
 if (moving) document.documentElement.classList.add('motion');
-// Blur-fade entrance with a stagger (pattern adapted from Magic UI "blur fade" / "animated list", MIT).
+// Transform and opacity entrance with a stagger (pattern adapted from Magic UI "blur fade" / "animated list", MIT).
 function enter(nodes, { y = 16, gap = 0.07, delay = 0, spring = SOFT } = {}) {
   nodes = [...nodes].filter(n => n && !n.hidden); if (!moving || !nodes.length) return;
-  M.animate(nodes, { opacity: [0, 1], y: [y, 0], filter: ['blur(6px)', 'blur(0px)'] }, { ...spring, delay: M.stagger(gap, { startDelay: delay }) });
+  M.animate(nodes, { opacity: [0, 1], y: [y, 0] }, { ...spring, delay: M.stagger(gap, { startDelay: delay }) });
 }
 // Number ticker (pattern adapted from Magic UI "number ticker", MIT): the final text is set first, the count is decoration.
 function tick(node, from, to, fmt) {
@@ -52,35 +57,36 @@ function confetti(origin) {
   }
 }
 function button(text, fn, cls = '') { const b = el('button', cls, text); b.type = 'button'; b.onclick = () => run(fn); return b; }
-function notice(text, kind = 'info') { problem = kind === 'error' ? text || '' : ''; info = kind === 'error' ? '' : text || ''; $('autherror').textContent = view === 'app' ? '' : problem; companion(); }
+function notice(text, kind = 'info') {
+  $('authmascot').dataset.state = kind === 'error' ? 'attention' : 'idle';
+  problem = kind === 'error' ? text || '' : '';
+  info = kind === 'error' ? '' : text || '';
+  $('autherror').textContent = view === 'auth' ? problem : '';
+  $('dashboard-feedback').textContent = view === 'app' && $('dash-deals').hidden ? problem || info : '';
+  $('deal-alert').textContent = view === 'app' && !$('dash-deals').hidden ? problem : '';
+  companion();
+}
 function setView(v) {
   view = v; document.body.dataset.view = v;
-  for (const id of ['landing', 'auth', 'workspace']) $(id).hidden = id !== (v === 'app' ? 'workspace' : v);
+  const section = { app: 'workspace', profile: 'landing' }[v] || v;
+  for (const id of ['marketing', 'public-enquiry', 'landing', 'auth', 'workspace']) $(id).hidden = id !== section;
   for (const n of document.querySelectorAll('[data-show]')) n.hidden = !n.dataset.show.split(' ').includes(v);
   if (v !== 'app') window.scrollTo(0, 0);
-  if (v === 'landing') landingIntro();
+  document.querySelector('.scrollport').scrollTop = 0;
+  if (v === 'landing') profile.welcome();
   if (v === 'auth') enter([$('authmascot'), $('authheading'), $('authlead'), $('authform')], { y: 18, gap: 0.08 });
 }
 
 // ---------- the character ----------
-function mountMascots() {
-  for (const m of document.querySelectorAll('.mascot')) {
-    const stage = el('span', 'stage');
-    for (const s of m.dataset.only ? [m.dataset.only] : ART) {
-      const img = new Image(); img.alt = ''; img.decoding = 'async'; img.dataset.s = s;
-      img.src = `/mascot/deloa-${s}${m.dataset.hero ? '-hero' : ''}.png`; stage.append(img);
-    }
-    m.prepend(stage); m.dataset.state = m.dataset.only || 'idle'; m.setAttribute('aria-hidden', 'true');
-    stage.addEventListener('animationend', () => m.classList.remove('pop', 'celebrate'));
-  }
-}
 // One short motion for a transition that was actually observed (never on first load of an existing state).
-function accent(kind) { const m = $('mascot'); m.classList.remove('pop', 'celebrate'); void m.offsetWidth; m.classList.add(kind); }
+function accent(kind) {
+  if (moving) M.animate($('mascot'), { y: [0, kind === 'celebrate' ? -8 : -4, 0] }, { duration: .45 });
+}
 function companion() {
   if (view !== 'app' || !me) return;
   const o = last, role = me.role, has = !!(caps && caps.orders.length);
   let state = 'idle', text = '';
-  if (recorder) { state = 'listening'; text = t('m_listening'); }
+  if (recorder?.state === 'recording') { state = 'listening'; text = t('m_listening'); }
   else if (flight) { state = 'working'; text = flight; }
   else if (problem) { state = 'attention'; text = problem; }
   else if (!o) text = !has ? t(role === 'buyer' ? (caps?.sellers.length ? 'noDealsBuyer' : 'waitSeller') : 'noDealsSeller') : t('m_idle');
@@ -126,11 +132,13 @@ function applyStatic() {
   for (const n of document.querySelectorAll('[data-i18n]')) n.textContent = t(n.dataset.i18n);
   for (const n of document.querySelectorAll('[data-i18n-placeholder]')) n.placeholder = t(n.dataset.i18nPlaceholder);
   $('authheading').textContent = t(loginMode ? 'signin' : 'signup');
-  $('authlead').textContent = t(loginMode ? 'authLeadIn' : 'authLeadUp');
+  $('authlead').textContent = t(loginMode ? 'authLeadIn' : authSource === 'onboarding' ? 'authBusiness' : authSource === 'buyer' ? 'authEnquiry' : 'authLeadUp');
+  $('auth-submit').textContent = t(loginMode ? 'signin' : 'signup');
   $('toggle').textContent = t(loginMode ? 'toSignup' : 'toSignin');
   for (const n of document.querySelectorAll('[data-money]')) n.textContent = money(+n.dataset.money);
   for (const n of document.querySelectorAll('[data-units]')) n.textContent = t('units', { n: new Intl.NumberFormat(locale()).format(+n.dataset.units) });
   for (const b of document.querySelectorAll('.pill[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  $('scene-language').value = lang;
   $('langpick').value = lang; $('authform').elements.language.value = lang;
   setRecordLabel(); companion();
 }
@@ -160,6 +168,20 @@ function showDeal(o) {
   const otherName = o.parties[other].name || t(other);
   const editable = ['draft', 'approved'].includes(o.status), q = o.quote, tm = o.terms;
   $('deal').hidden = false;
+  const source = $('deal-enquiry-source');
+  source.hidden = !o.enquiry;
+  source.replaceChildren();
+  if (o.enquiry) {
+    const original = el('p', 'enquiry-message', o.enquiry.message);
+    original.lang = o.enquiry.language;
+    source.append(el('h2', '', 'Original enquiry'), original);
+    if (role === 'buyer' && editable) source.append(button('Use enquiry in composer', () => {
+      const input = $('message');
+      if (!input.value) input.value = o.enquiry.message;
+      setPane('talk');
+      input.focus();
+    }, 'quiet'));
+  }
   $('version').textContent = t('version', { v: o.version });
   $('quoteno').textContent = q ? t('quoteNo', { n: q.number }) : '';
   $('tabstate').textContent = t('s_' + o.status);
@@ -290,7 +312,7 @@ function renderEditor(o, editable) {
         patch[k] = k.endsWith('Minor') ? parseEuro(v) : ['quantity', 'depositPct', 'leadDays'].includes(k) ? Number(v) : v;
       }
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-      await update('terms', { version: last.version, patch });
+      await update('terms', { version: o.version, patch });
     });
   };
 }
@@ -308,6 +330,7 @@ function renderMessages(o, editable, otherName) {
     node.append(el('p', 'who', `${o.parties[m.role].name || t(m.role)} · ${t(m.role)}`), el('p', 'text', text));
     node.lastChild.lang = m.translations?.[lang] ? lang : '';
     if (m.original !== text) { const d = el('details', 'orig'); d.append(el('summary', '', t('original')), el('p', '', m.original)); node.append(d); }
+    if (mine && m.clarification) node.append(el('p', 'clarification', m.clarification));
     const fields = Object.entries(m.proposal || {});
     if (fields.length) {
       const p = el('div', 'proposal'); const chips = el('ul', 'chips');
@@ -327,24 +350,48 @@ function renderMessages(o, editable, otherName) {
 
 function setPane(pane) {
   const was = $('deal').dataset.pane; $('deal').dataset.pane = pane;
-  if (moving && was !== pane && matchMedia('(max-width: 900px)').matches) M.animate($(pane === 'deal' ? 'pane-deal' : 'pane-talk'), { opacity: [0, 1], x: [pane === 'deal' ? 28 : -28, 0] }, SPRING);
+  if (moving && was !== pane) {
+    const panel = $(pane === 'deal' ? 'pane-deal' : 'pane-talk');
+    M.animate(panel, { opacity: [0, 1], y: [pane === 'deal' ? 20 : 8, 0] }, SOFT);
+    if (pane === 'deal') enter([$('pane-deal').querySelector('.sheet-head'), $('rail'), $('terms')], { y: 8, gap: .06 });
+  }
   for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', String(b.dataset.pane === pane));
 }
 
 async function update(action, data) {
-  const o = await api(`orders/${active}/${action}`, data);
-  showDeal(o); await refresh(false); return o;
+  try {
+    const order = await api(`orders/${active}/${action}`, data);
+    showDeal(order);
+    await refresh(false);
+    return order;
+  } catch (error) {
+    if (error.status === 409) await refresh().catch(() => {});
+    throw error;
+  }
 }
-async function select(id) {
-  active = id; last = null; editorKey = '';
+async function select(id, agreement = false) {
+  const order = await api('orders/' + encodeURIComponent(id));
+  if (active !== id) {
+    active = id;
+    last = null;
+    editorKey = '';
+    $('message').value = '';
+  }
   history.replaceState(null, '', '/?order=' + encodeURIComponent(id));
-  setPane('talk'); showDeal(await api('orders/' + id)); await refresh(false);
+  if (view !== 'app') setView('app');
+  sales.showSection('deals', { preserveOrder:true });
+  notice('');
+  setPane(agreement ? 'deal' : 'talk');
+  showDeal(order);
+  await refresh(false);
 }
 
 // ---------- workspace chrome ----------
 function renderChrome(d) {
   const sig = JSON.stringify([lang, active, d.ai, d.stripe, d.wa, d.billing, d.sellers, d.orders.map(o => [o.id, o.terms.product, o.version, o.status])]);
   if (sig === chromeSig) return; chromeSig = sig;
+  $('profile-open').hidden = me.role !== 'seller';
+  $('profile-open').textContent = profile.label;
   $('who').textContent = `${me.name || me.email} · ${t(me.role)}`;
   const cap = (on, yes, no) => { const li = el('li', on ? 'on' : 'off'); li.append(el('span', 'dot'), el('span', '', t(on ? yes : no))); return li; };
   $('caps').replaceChildren(cap(d.ai, 'aiOn', 'aiOff'), cap(d.stripe, 'stripeOn', 'stripeOff'));
@@ -375,7 +422,7 @@ function renderChrome(d) {
   const wa = $('wa'); wa.replaceChildren();
   if (d.wa) wa.append(button(t('waLink'), async () => { const r = await api('pair', {}); notice(t('waCode', { code: r.code })); }, 'quiet'));
 
-  $('orders').hidden = d.orders.length < 2; $('orders').setAttribute('aria-label', t('dealsNav'));
+  $('orders').hidden = d.orders.length < (active ? 2 : 1); $('orders').setAttribute('aria-label', t('dealsNav'));
   $('orders').replaceChildren(...d.orders.map(o => {
     const b = button('', () => select(o.id), 'order' + (active === o.id ? ' selected' : ''));
     b.append(el('span', 'oname', o.terms.product || t('untitled')), el('span', 'ometa', `v${o.version} · ${t('s_' + o.status)}`));
@@ -389,17 +436,29 @@ async function refresh(load = true) {
   if (refreshing) return; refreshing = true;
   try {
     const d = await api('me');
+    if (view === 'profile') return; // A poll started before the profile editor opened.
     const langChanged = !me || lang !== d.user.language;
     me = d.user; caps = d; lang = me.language;
     if (langChanged) { applyStatic(); editorKey = ''; }
     if (view !== 'app') { setView('app'); notice(''); }
+    const explicitOrder = new URLSearchParams(location.search).get('order');
     if (load) {
-      const id = active || new URLSearchParams(location.search).get('order') || d.orders[0]?.id;
+      const id = active || explicitOrder || d.orders[0]?.id;
       const o = d.orders.find(x => x.id === id);
-      if (o) { active = id; if (!last || last.id !== o.id || last.revision !== o.revision || langChanged) showDeal(o); }
-      else { $('deal').hidden = true; active = null; last = null; }
+      if (o) {
+        if (!last && explicitOrder) setPane('deal');
+        active = id;
+        if (!last || last.id !== o.id || last.revision !== o.revision || langChanged) showDeal(o);
+      }
+      else {
+        $('deal').hidden = true;
+        active = null;
+        last = null;
+        if (explicitOrder) $('dashboard-feedback').textContent = 'This Living Deal is unavailable for this account.';
+      }
     }
     renderChrome(d);
+    sales.renderAccount(d, active);
     if (!returnHandled) { returnHandled = true; await handleReturn(d); }
   } finally { refreshing = false; }
 }
@@ -442,52 +501,125 @@ $('record').onclick = async () => {
 $('audio').onchange = () => { const file = $('audio').files[0]; $('audio').value = ''; if (file) transcribe(file); };
 
 // ---------- wiring ----------
-$('authform').onsubmit = e => {
-  e.preventDefault();
-  run(async () => { await api(loginMode ? 'login' : 'signup', Object.fromEntries(new FormData(e.target))); me = null; await refresh(); });
+$('authform').onsubmit = event => {
+  event.preventDefault();
+  run(async () => {
+    const fields = Object.fromEntries(new FormData(event.target));
+    await api(loginMode ? 'login' : 'signup', fields);
+    me = null;
+    await refresh();
+    if (authSource === 'buyer') {
+      try { await sales.claimAfterAuth(me); }
+      catch (error) {
+        setView('public-enquiry');
+        await sales.loadPublic(me);
+        if (me?.role === 'buyer') $('public-feedback').textContent = error.message + ' Try opening the Living Deal again.';
+      }
+      return;
+    }
+    if (!loginMode && me?.role === 'seller' && profile.attach(me.id, Object.hasOwn(caps, 'profile'))) {
+      setView('profile');
+      await profile.attachedReview();
+    }
+  });
 };
-for (const r of $('authform').elements.language) r.onchange = e => { lang = e.target.value; applyStatic(); };
-$('langpick').onchange = e => { lang = e.target.value; applyStatic(); };
-function openAuth(login) {
-  loginMode = login; notice('');
-  for (const n of document.querySelectorAll('[data-signup]')) n.hidden = loginMode;
-  setView('auth'); applyStatic(); $('authform').elements[loginMode ? 'email' : 'name'].focus();
-}
-for (const id of ['navstart', 'herostart', 'bandstart']) $(id).onclick = () => openAuth(false);
-$('navsignin').onclick = () => openAuth(true);
-for (const b of document.querySelectorAll('[data-start]')) b.onclick = () => { $('authform').elements.role.value = b.dataset.start; openAuth(false); };
-for (const b of document.querySelectorAll('.pill[data-lang]')) b.onclick = () => { lang = b.dataset.lang; applyStatic(); };
+for (const radio of $('authform').elements.language) radio.onchange = event => { lang = event.target.value; applyStatic(); };
+$('langpick').onchange = event => { lang = event.target.value; applyStatic(); };
 
-// ---------- landing page (illustrative data only; labelled as such on the page) ----------
-let stepTimer = 0, introDone = false;
-function setStep(i, user) {
-  const steps = $('steps'); steps.dataset.step = i;
-  steps.querySelectorAll('button.num').forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
-  if (user) { clearInterval(stepTimer); stepTimer = 0; }
-  const card = steps.children[i].querySelector('.stepcard');
-  enter(card.querySelectorAll('.row, dl > div, .miniagreed, .rtitle, .fine'), { y: 10, gap: 0.08, spring: SPRING });
-  const amount = card.querySelector('.ramount'); if (amount) tick(amount, 0, +amount.dataset.money, money);
-}
-for (const b of document.querySelectorAll('#steps button.num')) b.onclick = () => setStep(+b.dataset.go, true);
-[...$('steps').children].forEach((li, i) => li.querySelector('.stepcard').addEventListener('pointerenter', () => { if ($('steps').dataset.step !== String(i)) setStep(i, true); }));
-function landingIntro() {
-  if (introDone) return; introDone = true; setStep(0);
-  if (!moving) return;
-  enter(document.querySelectorAll('.hero-copy > *'), { y: 22, gap: 0.08 });
-  M.animate('.hero-mascot', { opacity: [0, 1], scale: [0.7, 1], y: [30, 0] }, { type: 'spring', stiffness: 120, damping: 12, delay: 0.15 });
-  enter(document.querySelectorAll('.hero-art .bubble'), { y: 20, gap: 0.45, delay: 0.7, spring: SPRING });
-  M.animate('.minisheet', { opacity: [0, 1], x: [36, 0], scale: [0.96, 1] }, { ...SOFT, delay: 1.5 });
-  enter(document.querySelectorAll('.minisheet .miniproduct, .minisheet dl > div, .minisheet .miniagreed, .minisheet .miniready'), { y: 8, gap: 0.14, delay: 1.9, spring: SPRING });
-  M.animate('.orbit', { rotate: [-12, -8, -12] }, { duration: 14, repeat: Infinity, ease: 'easeInOut' });
-  for (const sec of document.querySelectorAll('[data-reveal]')) {
-    const kids = sec.matches('.how') ? [sec.children[0], sec.children[1], ...sec.querySelectorAll('.steps > li')] : sec.matches('.meet') ? [sec.children[0], ...sec.querySelectorAll('.states > li')] : sec.matches('.band, .langbar') ? [sec] : sec.children;
-    for (const k of kids) k.classList.add('await');
-    M.inView(sec, () => { for (const k of kids) k.classList.remove('await'); enter(kids, { y: 28, gap: 0.1 }); }, { amount: 0.25 });
+function openAuth(login, source = 'marketing', identity = null) {
+  loginMode = login;
+  authSource = source;
+  buyerIdentity = identity;
+  notice('');
+  const form = $('authform');
+  const scopedSignup = source === 'onboarding' || source === 'buyer';
+  for (const node of document.querySelectorAll('[data-signup]')) node.hidden = loginMode;
+  $('auth-role').hidden = loginMode || scopedSignup;
+  $('auth-name').hidden = loginMode || source === 'onboarding';
+  $('auth-context').hidden = loginMode || source !== 'onboarding';
+  $('auth-context').textContent = source === 'onboarding' ? form.elements.name.value : '';
+  form.elements.role.value = source === 'buyer' ? 'buyer' : 'seller';
+  form.elements.password.autocomplete = login ? 'current-password' : 'new-password';
+  form.elements.password.value = '';
+  if (identity) {
+    form.elements.name.value = identity.name;
+    form.elements.email.value = identity.email;
+    lang = identity.language;
   }
-  // The walkthrough advances by itself while it is on screen, until the visitor picks a step.
-  M.inView($('steps'), () => { stepTimer = setInterval(() => setStep((+$('steps').dataset.step + 1) % 3), 3200); return () => { clearInterval(stepTimer); stepTimer = 0; }; }, { amount: 0.4 });
+  setView('auth'); applyStatic();
+  form.elements.email.focus({ preventScroll:true });
 }
-$('toggle').onclick = () => openAuth(!loginMode);
+
+function openBusinessProfile() {
+  if (me?.role !== 'seller') return;
+  setView('profile');
+  profile.start(me.id, me.name, caps.profile, Object.hasOwn(caps, 'profile'));
+}
+const profile = window.createDeloaProfile(() => lang, name => {
+  $('authform').elements.name.value = name;
+  openAuth(false, 'onboarding');
+}, () => {
+  setView('app');
+  sales.renderAccount(caps, active);
+  companion();
+}, saveBusinessProfile);
+
+const sales = window.createDeloaSales({
+  $, el, api, money, t, locale, openOrder:select, openProfile:openBusinessProfile,
+  openBuyerAuth:(login, identity) => openAuth(login, 'buyer', identity),
+  report:message => notice(message, 'error'),
+  async sendMessage(id, text) {
+    const order = await api('orders/' + encodeURIComponent(id) + '/message', { text });
+    await select(order.id);
+  }
+});
+
+async function saveBusinessProfile(draft) {
+  if (!Object.hasOwn(caps, 'profile')) return; // Local drafts still work on the stable backend.
+  const previous = caps.profile;
+  const savedProducts = previous?.products.join(', ') || previous?.description || '';
+  const savedLocation = previous ? [previous.city, previous.region, previous.country].filter(Boolean).join(', ') : '';
+  if (previous?.businessName === draft.business && savedProducts === draft.products && savedLocation === draft.origin) return;
+
+  const location = draft.origin.split(',').map(part => part.trim()).filter(Boolean);
+  const [city = '', region = '', country = ''] = location.length === 2
+    ? [location[0], '', location[1]]
+    : location.length <= 3 ? location : [draft.origin];
+  const products = draft.products === savedProducts && previous
+    ? previous.products
+    : draft.products ? [draft.products.slice(0, 80)] : [];
+  const response = await api('profile', {
+    ...previous,
+    businessName: draft.business,
+    city: draft.origin === savedLocation ? previous?.city : city,
+    region: draft.origin === savedLocation ? previous?.region : region,
+    country: draft.origin === savedLocation ? previous?.country : country,
+    products,
+    description: previous?.description || (draft.products.length > 80 ? draft.products : ''),
+    languages: previous?.languages?.length ? previous.languages : [lang]
+  });
+  caps.profile = response.profile;
+  caps.enquiryLink = response.enquiryLink;
+}
+$('profile-open').onclick = openBusinessProfile;
+$('scene-language').onchange = event => { lang = event.target.value; applyStatic(); profile.welcome(); };
+$('navsignin').onclick = () => openAuth(true, 'welcome');
+$('market-signin').onclick = () => openAuth(true);
+$('public-back').onclick = () => location.assign('/');
+for (const start of document.querySelectorAll('[data-onboard]')) start.onclick = () => {
+  setView('landing');
+  $('scene-title').focus({ preventScroll:true });
+};
+$('toggle').onclick = () => {
+  if (authSource === 'buyer') openAuth(!loginMode, 'buyer', buyerIdentity);
+  else if (loginMode) setView('landing');
+  else openAuth(true, authSource);
+};
+$('auth-back').onclick = () => {
+  if (authSource === 'buyer') { setView('public-enquiry'); return; }
+  if (authSource === 'onboarding') { setView('landing'); profile.start(); return; }
+  setView(authSource === 'welcome' ? 'landing' : 'marketing');
+};
 $('logout').onclick = () => run(async () => { await api('logout', {}); location.assign('/'); });
 $('composer').onsubmit = e => {
   e.preventDefault();
@@ -498,7 +630,23 @@ $('composer').onsubmit = e => {
 };
 for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => setPane(b.dataset.pane);
 
-mountMascots(); setView('loading'); applyStatic(); setPane('talk');
-// Signed out: show the landing page, unless the visitor arrived on a deal or Stripe return link and needs to sign in.
-refresh().catch(() => { const q = new URLSearchParams(location.search); if (q.has('order') || q.has('billing')) openAuth(true); else setView('landing'); });
-setInterval(() => { if (me && !busy) refresh().catch(() => {}); }, 2500);
+const faceArt = $('agent-face-art');
+for (const face of document.querySelectorAll('.agent-face')) face.append(faceArt.content.cloneNode(true));
+setView('loading'); applyStatic(); setPane('talk');
+async function boot() {
+  const query = new URLSearchParams(location.search);
+  if (sales.slug) {
+    setView('public-enquiry');
+    const session = await api('me').catch(() => null);
+    await sales.loadPublic(session?.user);
+    return;
+  }
+  try { await refresh(); }
+  catch (error) {
+    if (query.has('order') || query.has('billing')) openAuth(true);
+    else setView(query.has('welcome') ? 'landing' : 'marketing');
+    if (error.status !== 401) $('connection-error').hidden = false;
+  }
+}
+void boot();
+setInterval(() => { if (me && view === 'app' && !busy) refresh().catch(() => {}); }, 2500);
